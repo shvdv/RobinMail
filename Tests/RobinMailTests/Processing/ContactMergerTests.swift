@@ -115,10 +115,10 @@ struct ContactMergerTests {
     func linkedInPreserved() {
         let contacts = [
             makeExtracted(email: "frank@acme.com", firstName: "Frank", linkedInURL: nil),
-            makeExtracted(email: "frank@acme.com", firstName: "Frank", linkedInURL: "https://linkedin.com/in/frank"),
+            makeExtracted(email: "frank@acme.com", firstName: "Frank", linkedInURL: "https://linkedin.com/in/example-frank"),
         ]
         let (merged, _) = ContactMerger.merge(contacts)
-        #expect(merged.first?.linkedInURL == "https://linkedin.com/in/frank")
+        #expect(merged.first?.linkedInURL == "https://linkedin.com/in/example-frank")
     }
 
     @Test("Evidence is aggregated from all sources")

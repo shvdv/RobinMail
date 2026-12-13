@@ -68,15 +68,10 @@ let companies = [
     "RedRock Consulting", "SilverLine Media", "GreenLeaf Energy", "IronBridge Capital",
     "SwiftCurrent", "DeepBlue Research", "SkyHigh Networks", "BrightPath Solutions",
     "ClearView Analytics", "FastTrack Digital", "MetaFlow Systems", "NorthStar Group",
-    // Dutch companies
-    "Philips", "ASML", "Shell Nederland", "ING Group", "Rabobank",
-    "KPN", "Randstad", "Wolters Kluwer", "Ahold Delhaize", "Heineken",
-    // German companies
-    "Siemens", "SAP", "Bosch", "Allianz", "Deutsche Telekom",
-    "BASF", "Bayer", "BMW", "Continental", "Infineon",
-    // French companies
-    "Total Energies", "Sanofi", "BNP Paribas", "AXA", "Capgemini",
-    "Dassault Systemes", "Schneider Electric", "Saint-Gobain", "Michelin", "Renault",
+    // Dutch-, German- and French-style names (all invented)
+    "Polderwerk", "Grachtenlab", "Tulpdata", "Molenaar Groep", "Duinzicht",
+    "Rheinwerk Systeme", "Bergmann Technik", "Alpenblick Digital", "Nordlicht", "Brückenbau Software",
+    "Atelier Lumière", "Rivière Conseil", "Montclair Données", "Soleil Industries", "Belvédère Tech",
 ]
 
 let companyDomains: [String: String] = {
@@ -86,17 +81,8 @@ let companyDomains: [String: String] = {
             .replacingOccurrences(of: " ", with: "")
             .replacingOccurrences(of: "-", with: "")
             .filter { $0.isLetter || $0.isNumber }
-        mapping[company] = domain + ".com"
+        mapping[company] = domain + ".example"
     }
-    // Override with realistic domains
-    mapping["Shell Nederland"] = "shell.com"
-    mapping["ING Group"] = "ing.com"
-    mapping["KPN"] = "kpn.com"
-    mapping["Deutsche Telekom"] = "telekom.de"
-    mapping["BMW"] = "bmw.de"
-    mapping["BNP Paribas"] = "bnpparibas.com"
-    mapping["Total Energies"] = "totalenergies.com"
-    mapping["Schneider Electric"] = "se.com"
     return mapping
 }()
 

@@ -206,14 +206,14 @@ struct BugFixRegressionTests {
             email: "jane@acme.com",
             domain: "acme.com",
             sourceFile: "x",
-            linkedInURL: "https://linkedin.com/in/jane-doe",
+            linkedInURL: "https://linkedin.com/in/example-jane-doe",
             phoneNumbers: ["+31612345678"],
             emailSubject: "Hi"
         )
         let enriched = DomainCompanyInferrer.enrich(contact)
         #expect(enriched.company == "Acme")
         #expect(enriched.phoneNumbers == ["+31612345678"])
-        #expect(enriched.linkedInURL == "https://linkedin.com/in/jane-doe")
+        #expect(enriched.linkedInURL == "https://linkedin.com/in/example-jane-doe")
         #expect(enriched.emailSubject == "Hi")
     }
 

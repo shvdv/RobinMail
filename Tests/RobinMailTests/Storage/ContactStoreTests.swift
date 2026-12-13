@@ -14,7 +14,7 @@ struct ContactStoreTests {
         lastName: String = "Smith",
         company: String = "Acme Inc.",
         tags: [String] = ["client"],
-        linkedInURL: String = "https://linkedin.com/in/alice-smith",
+        linkedInURL: String = "https://linkedin.com/in/example-alice-smith",
         userEdited: Bool = false
     ) -> Contact {
         Contact(
