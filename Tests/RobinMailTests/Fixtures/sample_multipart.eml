@@ -1,0 +1,24 @@
+From: John Developer <john@example.org>
+To: team@example.org
+Subject: Sprint review notes
+Date: Fri, 14 Mar 2025 16:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="boundary123"
+
+--boundary123
+Content-Type: text/plain; charset="utf-8"
+
+Hi team,
+
+Here are the sprint review notes from today's session.
+
+Cheers,
+John Developer
+CTO
+Example Org
+
+--boundary123
+Content-Type: text/html; charset="utf-8"
+
+<html><body><p>Hi team,</p><p>Here are the sprint review notes from today's session.</p></body></html>
+--boundary123--

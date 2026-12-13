@@ -1,0 +1,68 @@
+name: RobinMail
+options:
+  bundleIdPrefix: com.robinmail
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: false
+
+settings:
+  base:
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  RobinMail:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/RobinMail
+    resources:
+      - path: Sources/RobinMail/Resources
+        type: folder
+      - path: Sources/RobinMail/Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.robinmail.app
+        PRODUCT_NAME: RobinMail
+        MARKETING_VERSION: "1.0.3"
+        CURRENT_PROJECT_VERSION: "3"
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_CFBundleDisplayName: RobinMail
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 RobinMail. All rights reserved."
+        GENERATE_INFOPLIST_FILE: YES
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        SWIFT_VERSION: "5.9"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        INFOPLIST_KEY_NSAppleEventsUsageDescription: "RobinMail needs access to Apple Mail to import dragged emails."
+        ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    entitlements:
+      path: Sources/RobinMail/RobinMail.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-write: true
+        com.apple.security.files.bookmarks.app-scope: true
+        com.apple.security.automation.apple-events: true
+        com.apple.security.scripting-targets:
+          com.apple.mail:
+            - com.apple.mail.compose
+        com.apple.security.temporary-exception.apple-events:
+          - com.apple.mail
+
+  RobinMailTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests/RobinMailTests
+    dependencies:
+      - target: RobinMail
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.robinmail.tests
+        GENERATE_INFOPLIST_FILE: YES
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+    resources:
+      - path: Tests/RobinMailTests/Fixtures
+        type: folder

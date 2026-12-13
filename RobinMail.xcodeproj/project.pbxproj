@@ -1,0 +1,888 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		035F0D584E0C7A18E6AE97F7 /* ParsedEmail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6975594D11CABA0B3ADF50A6 /* ParsedEmail.swift */; };
+		05A82612D8B681A84DDB3274 /* ContactsTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F66C2C8F209BB6587D306866 /* ContactsTableView.swift */; };
+		0794BC6D8D9A98F85D21F95B /* FileDiscovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7129CF07F67528D2D9FFEB81 /* FileDiscovery.swift */; };
+		08FA2B4C45A976EB626F8560 /* RegexPatterns.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47503FF60943758F3B633A83 /* RegexPatterns.swift */; };
+		0945E9637DE1C9555FD96EF5 /* sample_multipart.eml in Resources */ = {isa = PBXBuildFile; fileRef = CBAF1C20775D0DE6E030BBD8 /* sample_multipart.eml */; };
+		0C5ECED4BF9A08FDDDC20287 /* NameParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C155F74A19F8A257B93DEAE6 /* NameParserTests.swift */; };
+		0F1AC7BEB9930836FBA12E5A /* sample_simple.eml in Resources */ = {isa = PBXBuildFile; fileRef = 9F4F557326013CAB94F5E4E9 /* sample_simple.eml */; };
+		123B456EE0EC700C4138B9D8 /* IncompleteContactsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 902C083EA99B74F618063F83 /* IncompleteContactsView.swift */; };
+		126244E17AEE91816DF814AE /* DismissedDuplicatesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D6FA50A29671CDEF1453D /* DismissedDuplicatesStore.swift */; };
+		130DBB49CA362076FF4A8C8B /* ContactStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9578E7151DC47EAA5EC430D5 /* ContactStoreTests.swift */; };
+		18A348E6498723E3508CEE30 /* PerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0017D4C3C0C91D267B09ADE4 /* PerformanceTests.swift */; };
+		1A64B83AAA2D465819C90A9C /* ContactStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D63E6151A0D5004C5930989 /* ContactStore.swift */; };
+		1F704EA30D54FE740D2463DF /* RuleBasedExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DE3F887C51AFABA2F3DD4EE /* RuleBasedExtractor.swift */; };
+		208A491283944F9A6023BFAF /* DomainRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A33D52CBEA0419BE0991014 /* DomainRecord.swift */; };
+		260A49F5F21B0FD0B2FA79B5 /* CSVExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF04F7CEA00854F81FB5D888 /* CSVExporter.swift */; };
+		282B3935CDD435420B22535A /* ConfidenceBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8F4EC63D9B55AA20711CE08 /* ConfidenceBadge.swift */; };
+		28B0F8BFD7FF7576A31DC8E1 /* TagColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90DADDF9E74D551A722E0CDB /* TagColor.swift */; };
+		295567B8C56AF28B9D9F06C9 /* DuplicateGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50976604D083ED4AC67B127 /* DuplicateGroup.swift */; };
+		2A102C6327CE2641D91B5768 /* DomainGroupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20799DD60E8BE381F9E2E098 /* DomainGroupView.swift */; };
+		415F5A77B117825878E83D0A /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A88AFD123ECAA3B088F0AAE /* AppState.swift */; };
+		4196EBC058FAA89E444923FB /* ContactDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC41816DC1296A95B6FF6C01 /* ContactDetailView.swift */; };
+		43E499E56A2D41CAC933917B /* RunLogEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 214974D4FC72FC23DBCE84D9 /* RunLogEntry.swift */; };
+		446E604F648483D3C4D620A4 /* PostImportReviewBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8833835E33EF2A448A286082 /* PostImportReviewBar.swift */; };
+		49AA98FDDABE4D25CAA76B39 /* ExclusionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D1E933110C7164C89AAEC1 /* ExclusionsView.swift */; };
+		49AACD34636CCB583C1A34B5 /* manual.html in Resources */ = {isa = PBXBuildFile; fileRef = AE15427B76E93C94CD5AEF17 /* manual.html */; };
+		4A83CC97B0D0598BDCB6B03A /* Blacklist.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0BC5A6D0017A83B5E62AECA /* Blacklist.swift */; };
+		510588A1D4607FA7F73E4390 /* RunSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C10C3F925AA94F500C9447 /* RunSummaryView.swift */; };
+		53896CF94584B35686A59634 /* DuplicateDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3265D96D3F74788787A95523 /* DuplicateDashboardView.swift */; };
+		55EB6DE01AAD5F06314DF786 /* DomainGroupDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C61AEF994AF3FC9769B0406 /* DomainGroupDetector.swift */; };
+		57BA3166AD16373D4E2F3790 /* EmailParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08695B1362724E479E6E1C47 /* EmailParser.swift */; };
+		5A56C30D2D6E92A3FC5DA24E /* Credits.html in Resources */ = {isa = PBXBuildFile; fileRef = 4A28AA38919AFBC20229963C /* Credits.html */; };
+		5B6B6749961876591C213B5C /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD536C8052C0897F58F3F96F /* EmptyStateView.swift */; };
+		5EFCD853A36D333B115FF4F5 /* DomainAliasStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7BF935211D9F4D0B83FE78C /* DomainAliasStore.swift */; };
+		609A1A80ACF8C9FDF1E56E2D /* VCardExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 165D39AABA2499C0C1589381 /* VCardExporter.swift */; };
+		642FF226A09422C5B910B5CC /* MIMEHeaderParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A93BA9C2CC7EC368040066DA /* MIMEHeaderParserTests.swift */; };
+		6ACFDB0009606BFAF3210B3F /* DeletedContactsSettingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED7451C164A5949128334807 /* DeletedContactsSettingTests.swift */; };
+		6B5199FB15CC148DDA02203E /* MboxStreamReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70436CCF60FDB968D9E73155 /* MboxStreamReader.swift */; };
+		6D8D0FF0BB2A99F48C913A39 /* DomainCompanyInferrer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 939B586EDD3800F43B852B66 /* DomainCompanyInferrer.swift */; };
+		7071DEAC86F47A1EBF3AC9E8 /* BugFixRegressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF8B96BBF96DFD4B28558D4D /* BugFixRegressionTests.swift */; };
+		78A28C6519F6BF850F6B7B2B /* RobinMailApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA14F8F94672221F9A387B43 /* RobinMailApp.swift */; };
+		79EFB3807ECC6BA9663B48F7 /* ImprovementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61198C14971D15E2C6D9516D /* ImprovementTests.swift */; };
+		7A0A95F194DEE8D606425A5C /* RunLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4BABE067790A143AFD6AFD8 /* RunLogStore.swift */; };
+		89348B5280CDD4FC210DB1C7 /* ConfidenceScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECA914C04D594781DFEEF8D1 /* ConfidenceScore.swift */; };
+		8A31E42E94A185C695C5158A /* NameParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 029362E82EAD9C422813C4B4 /* NameParser.swift */; };
+		97497B908381F48773987C45 /* ContactExtractorProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE7C4B6C1463CCA5BDC969D1 /* ContactExtractorProtocol.swift */; };
+		97EAB8B45CC038D53F0FCDCF /* InlineHeaderExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D9CA26596C4410CFAA302FA /* InlineHeaderExtractor.swift */; };
+		988772D22B859B8982B3DD41 /* SignatureBlockDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = C34941EB6A09D06516968471 /* SignatureBlockDetector.swift */; };
+		98C415ABEA41146AD425658D /* TagStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5F911119121C3668FB84550 /* TagStore.swift */; };
+		A47D027923A6AD95BCAA2343 /* MIMEHeaderParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CD3014177B679FFFF19DE42 /* MIMEHeaderParser.swift */; };
+		A61DE926334ABF4617E9A4AB /* HeaderExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35682E03C6E3C7E5E9020848 /* HeaderExtractor.swift */; };
+		A88D68EA109920CA80650E2B /* EMLParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE108AEA5E2B16F64741594B /* EMLParser.swift */; };
+		AC3A9C9B331D5482878D0329 /* PollingInterval.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68A7ACB35EC58DB8077A1A0C /* PollingInterval.swift */; };
+		AC85D2A624381465FB8A8EF4 /* DragDropArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2D72F528EFE5E3F39C22EA /* DragDropArea.swift */; };
+		B62990A43824B683A2E5A352 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F763BBC698E30BC1E30F3ADB /* Assets.xcassets */; };
+		B63B33AD538CD9CFD3B3AACD /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0843C91608162B6700FCED22 /* StringExtensions.swift */; };
+		B730AD566796E6D923D01A3E /* HeaderExtractorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F03735204FA00E570BDB72F /* HeaderExtractorTests.swift */; };
+		B7771027BA384DBE77B8B1F0 /* ContactMergerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 027DF36CCE1D8FB70BDFD48D /* ContactMergerTests.swift */; };
+		BC888F9F569927EA972CFAC4 /* DuplicateDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38B147FDB4C1A90DF8192AE4 /* DuplicateDetector.swift */; };
+		BE263917CF222BC66536200C /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A67DBB4F07992912F58CDFDF /* MainView.swift */; };
+		C062D314EE6F5D925465E970 /* DuplicateDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5DAF4A5ABE557EC13E5D74 /* DuplicateDetectorTests.swift */; };
+		C7F9D488BA26D99358959066 /* Contact.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30079F270916BB0A9347B059 /* Contact.swift */; };
+		C80E1F80FE6039F99144AD86 /* DuplicateReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF1D10D84DAE1E31A630A3E0 /* DuplicateReviewView.swift */; };
+		CA21C56768F6F43724AAC402 /* BatchProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FF5FDABCFB64A6670592485 /* BatchProcessor.swift */; };
+		CC2D7A7F34B3B1898BCB7DE1 /* FolderChangeWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE762A808ADC4A601DA6AC9D /* FolderChangeWatcher.swift */; };
+		D21DFC44C8C398D7D2420008 /* ProcessingProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 978DD30D9EB583C41EAF3993 /* ProcessingProgressView.swift */; };
+		D3FE5981C54337329DCD6D54 /* FolderMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43AA0DAF69D2D754A1FFE50F /* FolderMonitor.swift */; };
+		D5FD620C0046BDB0BB05418E /* FolderMonitorStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DCFE129571618E2B02D591B /* FolderMonitorStore.swift */; };
+		D626FD77E146E3A96BE3046F /* CompanyMappingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A56D0D7721C570914FD7406 /* CompanyMappingStore.swift */; };
+		D8F357AD72B0B3F132D6C0CD /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5330BDD4F3232BC2609F2BFC /* SettingsView.swift */; };
+		DA90976576718A92961861B8 /* ContactFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2DDB86AC59FED7304FBACFA /* ContactFilter.swift */; };
+		E15C89E518476C16C8487742 /* LookbackWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2AFC8166B53EC97B4FDD0B /* LookbackWindow.swift */; };
+		E18B04395B777A6447A61BEB /* DomainGroupSuggestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4467A668FFF3110887215F5C /* DomainGroupSuggestion.swift */; };
+		E3568D7A91236E38CED0B45B /* EMLParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12D2DB2FBE909B2062D5FAF5 /* EMLParserTests.swift */; };
+		E3983214E8BBBFAF376E4E79 /* BlacklistStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD05B7246981A8FE2A900B9A /* BlacklistStore.swift */; };
+		E8738FA75B16660B9FBA57C1 /* MboxParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A2AAB67956F023E3DF8EAE4 /* MboxParser.swift */; };
+		E8D47357D88C72AF5E0DECCA /* SignatureExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F3411ECA4678600B2218F8D /* SignatureExtractor.swift */; };
+		EB0D278F6784DA6CE18F4DDB /* StorageMigrator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B5BF8739E5D2A4F46AAE98A /* StorageMigrator.swift */; };
+		EDBE1EBB9FCFCAEFC290515D /* sample_lastfirst.eml in Resources */ = {isa = PBXBuildFile; fileRef = 0D99DBEEE8147DEFB4CC92F7 /* sample_lastfirst.eml */; };
+		EEE49E80D6A0E9E0A09AA264 /* BodyContactExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278C94D22EFC2D9743623E9D /* BodyContactExtractor.swift */; };
+		F134BB2D9899892E73C7308C /* ContactMerger.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE181B956C46B628590EDA8 /* ContactMerger.swift */; };
+		F88BF86E801832E015071DED /* ExtractedContact.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDEED4C8C866DB031C5AB18 /* ExtractedContact.swift */; };
+		F8A7A4F27853E358E4B23861 /* FieldEvidence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C068BB2B2C54009423F1F7D /* FieldEvidence.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		71D460E8FD89CE629563130B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 540C79D81C124A201E7708D1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BB28A41B7F2668370886356D;
+			remoteInfo = RobinMail;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0017D4C3C0C91D267B09ADE4 /* PerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceTests.swift; sourceTree = "<group>"; };
+		027DF36CCE1D8FB70BDFD48D /* ContactMergerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactMergerTests.swift; sourceTree = "<group>"; };
+		029362E82EAD9C422813C4B4 /* NameParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NameParser.swift; sourceTree = "<group>"; };
+		0843C91608162B6700FCED22 /* StringExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringExtensions.swift; sourceTree = "<group>"; };
+		08695B1362724E479E6E1C47 /* EmailParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailParser.swift; sourceTree = "<group>"; };
+		0D99DBEEE8147DEFB4CC92F7 /* sample_lastfirst.eml */ = {isa = PBXFileReference; path = sample_lastfirst.eml; sourceTree = "<group>"; };
+		12D2DB2FBE909B2062D5FAF5 /* EMLParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EMLParserTests.swift; sourceTree = "<group>"; };
+		165D39AABA2499C0C1589381 /* VCardExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VCardExporter.swift; sourceTree = "<group>"; };
+		193D6FA50A29671CDEF1453D /* DismissedDuplicatesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DismissedDuplicatesStore.swift; sourceTree = "<group>"; };
+		20799DD60E8BE381F9E2E098 /* DomainGroupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainGroupView.swift; sourceTree = "<group>"; };
+		214974D4FC72FC23DBCE84D9 /* RunLogEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunLogEntry.swift; sourceTree = "<group>"; };
+		278C94D22EFC2D9743623E9D /* BodyContactExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodyContactExtractor.swift; sourceTree = "<group>"; };
+		2A56D0D7721C570914FD7406 /* CompanyMappingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanyMappingStore.swift; sourceTree = "<group>"; };
+		30079F270916BB0A9347B059 /* Contact.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Contact.swift; sourceTree = "<group>"; };
+		3265D96D3F74788787A95523 /* DuplicateDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateDashboardView.swift; sourceTree = "<group>"; };
+		35682E03C6E3C7E5E9020848 /* HeaderExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderExtractor.swift; sourceTree = "<group>"; };
+		38B147FDB4C1A90DF8192AE4 /* DuplicateDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateDetector.swift; sourceTree = "<group>"; };
+		3B2AFC8166B53EC97B4FDD0B /* LookbackWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookbackWindow.swift; sourceTree = "<group>"; };
+		3B2D72F528EFE5E3F39C22EA /* DragDropArea.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragDropArea.swift; sourceTree = "<group>"; };
+		3D63E6151A0D5004C5930989 /* ContactStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactStore.swift; sourceTree = "<group>"; };
+		3DCFE129571618E2B02D591B /* FolderMonitorStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderMonitorStore.swift; sourceTree = "<group>"; };
+		3FF5FDABCFB64A6670592485 /* BatchProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchProcessor.swift; sourceTree = "<group>"; };
+		43AA0DAF69D2D754A1FFE50F /* FolderMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderMonitor.swift; sourceTree = "<group>"; };
+		4467A668FFF3110887215F5C /* DomainGroupSuggestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainGroupSuggestion.swift; sourceTree = "<group>"; };
+		47503FF60943758F3B633A83 /* RegexPatterns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegexPatterns.swift; sourceTree = "<group>"; };
+		4A28AA38919AFBC20229963C /* Credits.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = Credits.html; sourceTree = "<group>"; };
+		4DE3F887C51AFABA2F3DD4EE /* RuleBasedExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuleBasedExtractor.swift; sourceTree = "<group>"; };
+		5330BDD4F3232BC2609F2BFC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		576FA1E110E6567D7B2B4BBC /* RobinMailTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RobinMailTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A33D52CBEA0419BE0991014 /* DomainRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainRecord.swift; sourceTree = "<group>"; };
+		5A5DAF4A5ABE557EC13E5D74 /* DuplicateDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateDetectorTests.swift; sourceTree = "<group>"; };
+		61198C14971D15E2C6D9516D /* ImprovementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImprovementTests.swift; sourceTree = "<group>"; };
+		68A7ACB35EC58DB8077A1A0C /* PollingInterval.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PollingInterval.swift; sourceTree = "<group>"; };
+		6975594D11CABA0B3ADF50A6 /* ParsedEmail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParsedEmail.swift; sourceTree = "<group>"; };
+		6A2AAB67956F023E3DF8EAE4 /* MboxParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MboxParser.swift; sourceTree = "<group>"; };
+		6A88AFD123ECAA3B088F0AAE /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		6BDEED4C8C866DB031C5AB18 /* ExtractedContact.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtractedContact.swift; sourceTree = "<group>"; };
+		6C068BB2B2C54009423F1F7D /* FieldEvidence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldEvidence.swift; sourceTree = "<group>"; };
+		6D9CA26596C4410CFAA302FA /* InlineHeaderExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InlineHeaderExtractor.swift; sourceTree = "<group>"; };
+		6F3411ECA4678600B2218F8D /* SignatureExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignatureExtractor.swift; sourceTree = "<group>"; };
+		70436CCF60FDB968D9E73155 /* MboxStreamReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MboxStreamReader.swift; sourceTree = "<group>"; };
+		7129CF07F67528D2D9FFEB81 /* FileDiscovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileDiscovery.swift; sourceTree = "<group>"; };
+		7796394BDE53435CB94F4B6B /* RobinMail.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RobinMail.entitlements; sourceTree = "<group>"; };
+		7F03735204FA00E570BDB72F /* HeaderExtractorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderExtractorTests.swift; sourceTree = "<group>"; };
+		8833835E33EF2A448A286082 /* PostImportReviewBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostImportReviewBar.swift; sourceTree = "<group>"; };
+		8CD3014177B679FFFF19DE42 /* MIMEHeaderParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIMEHeaderParser.swift; sourceTree = "<group>"; };
+		902C083EA99B74F618063F83 /* IncompleteContactsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IncompleteContactsView.swift; sourceTree = "<group>"; };
+		90DADDF9E74D551A722E0CDB /* TagColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagColor.swift; sourceTree = "<group>"; };
+		939B586EDD3800F43B852B66 /* DomainCompanyInferrer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainCompanyInferrer.swift; sourceTree = "<group>"; };
+		9578E7151DC47EAA5EC430D5 /* ContactStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactStoreTests.swift; sourceTree = "<group>"; };
+		978DD30D9EB583C41EAF3993 /* ProcessingProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessingProgressView.swift; sourceTree = "<group>"; };
+		9B5BF8739E5D2A4F46AAE98A /* StorageMigrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageMigrator.swift; sourceTree = "<group>"; };
+		9C61AEF994AF3FC9769B0406 /* DomainGroupDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainGroupDetector.swift; sourceTree = "<group>"; };
+		9F4F557326013CAB94F5E4E9 /* sample_simple.eml */ = {isa = PBXFileReference; path = sample_simple.eml; sourceTree = "<group>"; };
+		A2DDB86AC59FED7304FBACFA /* ContactFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactFilter.swift; sourceTree = "<group>"; };
+		A5C10C3F925AA94F500C9447 /* RunSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunSummaryView.swift; sourceTree = "<group>"; };
+		A67DBB4F07992912F58CDFDF /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		A93BA9C2CC7EC368040066DA /* MIMEHeaderParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIMEHeaderParserTests.swift; sourceTree = "<group>"; };
+		AE15427B76E93C94CD5AEF17 /* manual.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = manual.html; sourceTree = "<group>"; };
+		AFE181B956C46B628590EDA8 /* ContactMerger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactMerger.swift; sourceTree = "<group>"; };
+		B5F911119121C3668FB84550 /* TagStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagStore.swift; sourceTree = "<group>"; };
+		BD05B7246981A8FE2A900B9A /* BlacklistStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlacklistStore.swift; sourceTree = "<group>"; };
+		BD536C8052C0897F58F3F96F /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		BE108AEA5E2B16F64741594B /* EMLParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EMLParser.swift; sourceTree = "<group>"; };
+		C155F74A19F8A257B93DEAE6 /* NameParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NameParserTests.swift; sourceTree = "<group>"; };
+		C34941EB6A09D06516968471 /* SignatureBlockDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignatureBlockDetector.swift; sourceTree = "<group>"; };
+		C4BABE067790A143AFD6AFD8 /* RunLogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunLogStore.swift; sourceTree = "<group>"; };
+		CBAF1C20775D0DE6E030BBD8 /* sample_multipart.eml */ = {isa = PBXFileReference; path = sample_multipart.eml; sourceTree = "<group>"; };
+		CE7C4B6C1463CCA5BDC969D1 /* ContactExtractorProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactExtractorProtocol.swift; sourceTree = "<group>"; };
+		D50976604D083ED4AC67B127 /* DuplicateGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateGroup.swift; sourceTree = "<group>"; };
+		DF1D10D84DAE1E31A630A3E0 /* DuplicateReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateReviewView.swift; sourceTree = "<group>"; };
+		DF8B96BBF96DFD4B28558D4D /* BugFixRegressionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BugFixRegressionTests.swift; sourceTree = "<group>"; };
+		E5D1E933110C7164C89AAEC1 /* ExclusionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExclusionsView.swift; sourceTree = "<group>"; };
+		E7BF935211D9F4D0B83FE78C /* DomainAliasStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainAliasStore.swift; sourceTree = "<group>"; };
+		E8F4EC63D9B55AA20711CE08 /* ConfidenceBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfidenceBadge.swift; sourceTree = "<group>"; };
+		ECA914C04D594781DFEEF8D1 /* ConfidenceScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfidenceScore.swift; sourceTree = "<group>"; };
+		ED7451C164A5949128334807 /* DeletedContactsSettingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeletedContactsSettingTests.swift; sourceTree = "<group>"; };
+		EE762A808ADC4A601DA6AC9D /* FolderChangeWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderChangeWatcher.swift; sourceTree = "<group>"; };
+		EF04F7CEA00854F81FB5D888 /* CSVExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVExporter.swift; sourceTree = "<group>"; };
+		F0BC5A6D0017A83B5E62AECA /* Blacklist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Blacklist.swift; sourceTree = "<group>"; };
+		F66C2C8F209BB6587D306866 /* ContactsTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactsTableView.swift; sourceTree = "<group>"; };
+		F763BBC698E30BC1E30F3ADB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FA14F8F94672221F9A387B43 /* RobinMailApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RobinMailApp.swift; sourceTree = "<group>"; };
+		FBA9F2F5BFAC9ECBAF40EE5A /* RobinMail.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RobinMail.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FC41816DC1296A95B6FF6C01 /* ContactDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactDetailView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		05713B588246A140C487400F /* Processing */ = {
+			isa = PBXGroup;
+			children = (
+				3FF5FDABCFB64A6670592485 /* BatchProcessor.swift */,
+				AFE181B956C46B628590EDA8 /* ContactMerger.swift */,
+				9C61AEF994AF3FC9769B0406 /* DomainGroupDetector.swift */,
+				38B147FDB4C1A90DF8192AE4 /* DuplicateDetector.swift */,
+				7129CF07F67528D2D9FFEB81 /* FileDiscovery.swift */,
+				EE762A808ADC4A601DA6AC9D /* FolderChangeWatcher.swift */,
+				43AA0DAF69D2D754A1FFE50F /* FolderMonitor.swift */,
+			);
+			path = Processing;
+			sourceTree = "<group>";
+		};
+		10B9D4F5EE8043E58667AE47 /* RobinMail */ = {
+			isa = PBXGroup;
+			children = (
+				F763BBC698E30BC1E30F3ADB /* Assets.xcassets */,
+				7796394BDE53435CB94F4B6B /* RobinMail.entitlements */,
+				A65BC84FD9EA3CFB82CB5F57 /* App */,
+				931E90A591892870AB2FDB5B /* Export */,
+				E74F8BE4B68076054B58E6C7 /* Extraction */,
+				35E54FC4F2494C38E4BD2ED4 /* Models */,
+				12BF13DE74168B28045FA605 /* Parsing */,
+				05713B588246A140C487400F /* Processing */,
+				C64436DB6554F4880DD63302 /* Resources */,
+				B03E35C1BF33D127486C6195 /* Storage */,
+				5915728F9295C469FF1E9918 /* Utilities */,
+				72E753D26E1DB13EE58E0458 /* Views */,
+			);
+			name = RobinMail;
+			path = Sources/RobinMail;
+			sourceTree = "<group>";
+		};
+		12BF13DE74168B28045FA605 /* Parsing */ = {
+			isa = PBXGroup;
+			children = (
+				08695B1362724E479E6E1C47 /* EmailParser.swift */,
+				BE108AEA5E2B16F64741594B /* EMLParser.swift */,
+				6A2AAB67956F023E3DF8EAE4 /* MboxParser.swift */,
+				70436CCF60FDB968D9E73155 /* MboxStreamReader.swift */,
+				8CD3014177B679FFFF19DE42 /* MIMEHeaderParser.swift */,
+			);
+			path = Parsing;
+			sourceTree = "<group>";
+		};
+		131AB7892F148EA7DF1B18BA /* Regression */ = {
+			isa = PBXGroup;
+			children = (
+				DF8B96BBF96DFD4B28558D4D /* BugFixRegressionTests.swift */,
+			);
+			path = Regression;
+			sourceTree = "<group>";
+		};
+		3030DB79C112E1319A1EFE19 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				9578E7151DC47EAA5EC430D5 /* ContactStoreTests.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		35E54FC4F2494C38E4BD2ED4 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F0BC5A6D0017A83B5E62AECA /* Blacklist.swift */,
+				ECA914C04D594781DFEEF8D1 /* ConfidenceScore.swift */,
+				30079F270916BB0A9347B059 /* Contact.swift */,
+				A2DDB86AC59FED7304FBACFA /* ContactFilter.swift */,
+				4467A668FFF3110887215F5C /* DomainGroupSuggestion.swift */,
+				5A33D52CBEA0419BE0991014 /* DomainRecord.swift */,
+				D50976604D083ED4AC67B127 /* DuplicateGroup.swift */,
+				6C068BB2B2C54009423F1F7D /* FieldEvidence.swift */,
+				3B2AFC8166B53EC97B4FDD0B /* LookbackWindow.swift */,
+				6975594D11CABA0B3ADF50A6 /* ParsedEmail.swift */,
+				68A7ACB35EC58DB8077A1A0C /* PollingInterval.swift */,
+				214974D4FC72FC23DBCE84D9 /* RunLogEntry.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		399675DCE4A1F4A224A119F0 /* RobinMailTests */ = {
+			isa = PBXGroup;
+			children = (
+				5076F52EDD5D8084BACD7146 /* Extraction */,
+				606EBEBEDD79C11429D338F9 /* Fixtures */,
+				9D1BA4CF39B6330F72EB6E2C /* Parsing */,
+				46AA837238B7D17A379B103F /* Processing */,
+				131AB7892F148EA7DF1B18BA /* Regression */,
+				3030DB79C112E1319A1EFE19 /* Storage */,
+			);
+			name = RobinMailTests;
+			path = Tests/RobinMailTests;
+			sourceTree = "<group>";
+		};
+		46AA837238B7D17A379B103F /* Processing */ = {
+			isa = PBXGroup;
+			children = (
+				027DF36CCE1D8FB70BDFD48D /* ContactMergerTests.swift */,
+				ED7451C164A5949128334807 /* DeletedContactsSettingTests.swift */,
+				5A5DAF4A5ABE557EC13E5D74 /* DuplicateDetectorTests.swift */,
+				61198C14971D15E2C6D9516D /* ImprovementTests.swift */,
+				0017D4C3C0C91D267B09ADE4 /* PerformanceTests.swift */,
+			);
+			path = Processing;
+			sourceTree = "<group>";
+		};
+		4D97FA95E1EB73215DA0EF8D /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				E8F4EC63D9B55AA20711CE08 /* ConfidenceBadge.swift */,
+				3B2D72F528EFE5E3F39C22EA /* DragDropArea.swift */,
+				BD536C8052C0897F58F3F96F /* EmptyStateView.swift */,
+				8833835E33EF2A448A286082 /* PostImportReviewBar.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		5076F52EDD5D8084BACD7146 /* Extraction */ = {
+			isa = PBXGroup;
+			children = (
+				7F03735204FA00E570BDB72F /* HeaderExtractorTests.swift */,
+				C155F74A19F8A257B93DEAE6 /* NameParserTests.swift */,
+			);
+			path = Extraction;
+			sourceTree = "<group>";
+		};
+		5915728F9295C469FF1E9918 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				47503FF60943758F3B633A83 /* RegexPatterns.swift */,
+				0843C91608162B6700FCED22 /* StringExtensions.swift */,
+				90DADDF9E74D551A722E0CDB /* TagColor.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		606EBEBEDD79C11429D338F9 /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				0D99DBEEE8147DEFB4CC92F7 /* sample_lastfirst.eml */,
+				CBAF1C20775D0DE6E030BBD8 /* sample_multipart.eml */,
+				9F4F557326013CAB94F5E4E9 /* sample_simple.eml */,
+			);
+			path = Fixtures;
+			sourceTree = "<group>";
+		};
+		65F5F411F4684DB2D0603590 = {
+			isa = PBXGroup;
+			children = (
+				10B9D4F5EE8043E58667AE47 /* RobinMail */,
+				399675DCE4A1F4A224A119F0 /* RobinMailTests */,
+				AD4F4A51938DF4353C1BF70A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		72E753D26E1DB13EE58E0458 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				FC41816DC1296A95B6FF6C01 /* ContactDetailView.swift */,
+				F66C2C8F209BB6587D306866 /* ContactsTableView.swift */,
+				20799DD60E8BE381F9E2E098 /* DomainGroupView.swift */,
+				3265D96D3F74788787A95523 /* DuplicateDashboardView.swift */,
+				DF1D10D84DAE1E31A630A3E0 /* DuplicateReviewView.swift */,
+				E5D1E933110C7164C89AAEC1 /* ExclusionsView.swift */,
+				902C083EA99B74F618063F83 /* IncompleteContactsView.swift */,
+				A67DBB4F07992912F58CDFDF /* MainView.swift */,
+				978DD30D9EB583C41EAF3993 /* ProcessingProgressView.swift */,
+				A5C10C3F925AA94F500C9447 /* RunSummaryView.swift */,
+				5330BDD4F3232BC2609F2BFC /* SettingsView.swift */,
+				4D97FA95E1EB73215DA0EF8D /* Components */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		931E90A591892870AB2FDB5B /* Export */ = {
+			isa = PBXGroup;
+			children = (
+				EF04F7CEA00854F81FB5D888 /* CSVExporter.swift */,
+				165D39AABA2499C0C1589381 /* VCardExporter.swift */,
+			);
+			path = Export;
+			sourceTree = "<group>";
+		};
+		9D1BA4CF39B6330F72EB6E2C /* Parsing */ = {
+			isa = PBXGroup;
+			children = (
+				12D2DB2FBE909B2062D5FAF5 /* EMLParserTests.swift */,
+				A93BA9C2CC7EC368040066DA /* MIMEHeaderParserTests.swift */,
+			);
+			path = Parsing;
+			sourceTree = "<group>";
+		};
+		A65BC84FD9EA3CFB82CB5F57 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6A88AFD123ECAA3B088F0AAE /* AppState.swift */,
+				FA14F8F94672221F9A387B43 /* RobinMailApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		AD4F4A51938DF4353C1BF70A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FBA9F2F5BFAC9ECBAF40EE5A /* RobinMail.app */,
+				576FA1E110E6567D7B2B4BBC /* RobinMailTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B03E35C1BF33D127486C6195 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				BD05B7246981A8FE2A900B9A /* BlacklistStore.swift */,
+				2A56D0D7721C570914FD7406 /* CompanyMappingStore.swift */,
+				3D63E6151A0D5004C5930989 /* ContactStore.swift */,
+				193D6FA50A29671CDEF1453D /* DismissedDuplicatesStore.swift */,
+				E7BF935211D9F4D0B83FE78C /* DomainAliasStore.swift */,
+				3DCFE129571618E2B02D591B /* FolderMonitorStore.swift */,
+				C4BABE067790A143AFD6AFD8 /* RunLogStore.swift */,
+				9B5BF8739E5D2A4F46AAE98A /* StorageMigrator.swift */,
+				B5F911119121C3668FB84550 /* TagStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		C64436DB6554F4880DD63302 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4A28AA38919AFBC20229963C /* Credits.html */,
+				AE15427B76E93C94CD5AEF17 /* manual.html */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E74F8BE4B68076054B58E6C7 /* Extraction */ = {
+			isa = PBXGroup;
+			children = (
+				278C94D22EFC2D9743623E9D /* BodyContactExtractor.swift */,
+				CE7C4B6C1463CCA5BDC969D1 /* ContactExtractorProtocol.swift */,
+				939B586EDD3800F43B852B66 /* DomainCompanyInferrer.swift */,
+				6BDEED4C8C866DB031C5AB18 /* ExtractedContact.swift */,
+				35682E03C6E3C7E5E9020848 /* HeaderExtractor.swift */,
+				6D9CA26596C4410CFAA302FA /* InlineHeaderExtractor.swift */,
+				029362E82EAD9C422813C4B4 /* NameParser.swift */,
+				4DE3F887C51AFABA2F3DD4EE /* RuleBasedExtractor.swift */,
+				C34941EB6A09D06516968471 /* SignatureBlockDetector.swift */,
+				6F3411ECA4678600B2218F8D /* SignatureExtractor.swift */,
+			);
+			path = Extraction;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		75EF8A3E99611EFCFC9E3D84 /* RobinMailTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C3DCF7E505B3CCF685071224 /* Build configuration list for PBXNativeTarget "RobinMailTests" */;
+			buildPhases = (
+				E0C625ED6C8E1EF68B8631A3 /* Sources */,
+				27757C31DC6EF350AE0A52BA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DAAC2B79FD1F88922E2A3BBF /* PBXTargetDependency */,
+			);
+			name = RobinMailTests;
+			packageProductDependencies = (
+			);
+			productName = RobinMailTests;
+			productReference = 576FA1E110E6567D7B2B4BBC /* RobinMailTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		BB28A41B7F2668370886356D /* RobinMail */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3947224D5DCBBCCEE61ABDFC /* Build configuration list for PBXNativeTarget "RobinMail" */;
+			buildPhases = (
+				76F908D1E916DDC6E2F75784 /* Sources */,
+				C1C0964874DD61B3EFC951D0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RobinMail;
+			packageProductDependencies = (
+			);
+			productName = RobinMail;
+			productReference = FBA9F2F5BFAC9ECBAF40EE5A /* RobinMail.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		540C79D81C124A201E7708D1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = F0301FD9B4181B9B517F1552 /* Build configuration list for PBXProject "RobinMail" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 65F5F411F4684DB2D0603590;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BB28A41B7F2668370886356D /* RobinMail */,
+				75EF8A3E99611EFCFC9E3D84 /* RobinMailTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		27757C31DC6EF350AE0A52BA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EDBE1EBB9FCFCAEFC290515D /* sample_lastfirst.eml in Resources */,
+				0945E9637DE1C9555FD96EF5 /* sample_multipart.eml in Resources */,
+				0F1AC7BEB9930836FBA12E5A /* sample_simple.eml in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1C0964874DD61B3EFC951D0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B62990A43824B683A2E5A352 /* Assets.xcassets in Resources */,
+				5A56C30D2D6E92A3FC5DA24E /* Credits.html in Resources */,
+				49AACD34636CCB583C1A34B5 /* manual.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		76F908D1E916DDC6E2F75784 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				415F5A77B117825878E83D0A /* AppState.swift in Sources */,
+				CA21C56768F6F43724AAC402 /* BatchProcessor.swift in Sources */,
+				4A83CC97B0D0598BDCB6B03A /* Blacklist.swift in Sources */,
+				E3983214E8BBBFAF376E4E79 /* BlacklistStore.swift in Sources */,
+				EEE49E80D6A0E9E0A09AA264 /* BodyContactExtractor.swift in Sources */,
+				260A49F5F21B0FD0B2FA79B5 /* CSVExporter.swift in Sources */,
+				D626FD77E146E3A96BE3046F /* CompanyMappingStore.swift in Sources */,
+				282B3935CDD435420B22535A /* ConfidenceBadge.swift in Sources */,
+				89348B5280CDD4FC210DB1C7 /* ConfidenceScore.swift in Sources */,
+				C7F9D488BA26D99358959066 /* Contact.swift in Sources */,
+				4196EBC058FAA89E444923FB /* ContactDetailView.swift in Sources */,
+				97497B908381F48773987C45 /* ContactExtractorProtocol.swift in Sources */,
+				DA90976576718A92961861B8 /* ContactFilter.swift in Sources */,
+				F134BB2D9899892E73C7308C /* ContactMerger.swift in Sources */,
+				1A64B83AAA2D465819C90A9C /* ContactStore.swift in Sources */,
+				05A82612D8B681A84DDB3274 /* ContactsTableView.swift in Sources */,
+				126244E17AEE91816DF814AE /* DismissedDuplicatesStore.swift in Sources */,
+				5EFCD853A36D333B115FF4F5 /* DomainAliasStore.swift in Sources */,
+				6D8D0FF0BB2A99F48C913A39 /* DomainCompanyInferrer.swift in Sources */,
+				55EB6DE01AAD5F06314DF786 /* DomainGroupDetector.swift in Sources */,
+				E18B04395B777A6447A61BEB /* DomainGroupSuggestion.swift in Sources */,
+				2A102C6327CE2641D91B5768 /* DomainGroupView.swift in Sources */,
+				208A491283944F9A6023BFAF /* DomainRecord.swift in Sources */,
+				AC85D2A624381465FB8A8EF4 /* DragDropArea.swift in Sources */,
+				53896CF94584B35686A59634 /* DuplicateDashboardView.swift in Sources */,
+				BC888F9F569927EA972CFAC4 /* DuplicateDetector.swift in Sources */,
+				295567B8C56AF28B9D9F06C9 /* DuplicateGroup.swift in Sources */,
+				C80E1F80FE6039F99144AD86 /* DuplicateReviewView.swift in Sources */,
+				A88D68EA109920CA80650E2B /* EMLParser.swift in Sources */,
+				57BA3166AD16373D4E2F3790 /* EmailParser.swift in Sources */,
+				5B6B6749961876591C213B5C /* EmptyStateView.swift in Sources */,
+				49AA98FDDABE4D25CAA76B39 /* ExclusionsView.swift in Sources */,
+				F88BF86E801832E015071DED /* ExtractedContact.swift in Sources */,
+				F8A7A4F27853E358E4B23861 /* FieldEvidence.swift in Sources */,
+				0794BC6D8D9A98F85D21F95B /* FileDiscovery.swift in Sources */,
+				CC2D7A7F34B3B1898BCB7DE1 /* FolderChangeWatcher.swift in Sources */,
+				D3FE5981C54337329DCD6D54 /* FolderMonitor.swift in Sources */,
+				D5FD620C0046BDB0BB05418E /* FolderMonitorStore.swift in Sources */,
+				A61DE926334ABF4617E9A4AB /* HeaderExtractor.swift in Sources */,
+				123B456EE0EC700C4138B9D8 /* IncompleteContactsView.swift in Sources */,
+				97EAB8B45CC038D53F0FCDCF /* InlineHeaderExtractor.swift in Sources */,
+				E15C89E518476C16C8487742 /* LookbackWindow.swift in Sources */,
+				A47D027923A6AD95BCAA2343 /* MIMEHeaderParser.swift in Sources */,
+				BE263917CF222BC66536200C /* MainView.swift in Sources */,
+				E8738FA75B16660B9FBA57C1 /* MboxParser.swift in Sources */,
+				6B5199FB15CC148DDA02203E /* MboxStreamReader.swift in Sources */,
+				8A31E42E94A185C695C5158A /* NameParser.swift in Sources */,
+				035F0D584E0C7A18E6AE97F7 /* ParsedEmail.swift in Sources */,
+				AC3A9C9B331D5482878D0329 /* PollingInterval.swift in Sources */,
+				446E604F648483D3C4D620A4 /* PostImportReviewBar.swift in Sources */,
+				D21DFC44C8C398D7D2420008 /* ProcessingProgressView.swift in Sources */,
+				08FA2B4C45A976EB626F8560 /* RegexPatterns.swift in Sources */,
+				78A28C6519F6BF850F6B7B2B /* RobinMailApp.swift in Sources */,
+				1F704EA30D54FE740D2463DF /* RuleBasedExtractor.swift in Sources */,
+				43E499E56A2D41CAC933917B /* RunLogEntry.swift in Sources */,
+				7A0A95F194DEE8D606425A5C /* RunLogStore.swift in Sources */,
+				510588A1D4607FA7F73E4390 /* RunSummaryView.swift in Sources */,
+				D8F357AD72B0B3F132D6C0CD /* SettingsView.swift in Sources */,
+				988772D22B859B8982B3DD41 /* SignatureBlockDetector.swift in Sources */,
+				E8D47357D88C72AF5E0DECCA /* SignatureExtractor.swift in Sources */,
+				EB0D278F6784DA6CE18F4DDB /* StorageMigrator.swift in Sources */,
+				B63B33AD538CD9CFD3B3AACD /* StringExtensions.swift in Sources */,
+				28B0F8BFD7FF7576A31DC8E1 /* TagColor.swift in Sources */,
+				98C415ABEA41146AD425658D /* TagStore.swift in Sources */,
+				609A1A80ACF8C9FDF1E56E2D /* VCardExporter.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E0C625ED6C8E1EF68B8631A3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7071DEAC86F47A1EBF3AC9E8 /* BugFixRegressionTests.swift in Sources */,
+				B7771027BA384DBE77B8B1F0 /* ContactMergerTests.swift in Sources */,
+				130DBB49CA362076FF4A8C8B /* ContactStoreTests.swift in Sources */,
+				6ACFDB0009606BFAF3210B3F /* DeletedContactsSettingTests.swift in Sources */,
+				C062D314EE6F5D925465E970 /* DuplicateDetectorTests.swift in Sources */,
+				E3568D7A91236E38CED0B45B /* EMLParserTests.swift in Sources */,
+				B730AD566796E6D923D01A3E /* HeaderExtractorTests.swift in Sources */,
+				79EFB3807ECC6BA9663B48F7 /* ImprovementTests.swift in Sources */,
+				642FF226A09422C5B910B5CC /* MIMEHeaderParserTests.swift in Sources */,
+				0C5ECED4BF9A08FDDDC20287 /* NameParserTests.swift in Sources */,
+				18A348E6498723E3508CEE30 /* PerformanceTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DAAC2B79FD1F88922E2A3BBF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BB28A41B7F2668370886356D /* RobinMail */;
+			targetProxy = 71D460E8FD89CE629563130B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		35A572DBFB81E5FD833F1CE8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS = YES;
+				CODE_SIGN_ENTITLEMENTS = Sources/RobinMail/RobinMail.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 3;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = RobinMail;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "RobinMail needs access to Apple Mail to import dragged emails.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 RobinMail. All rights reserved.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.robinmail.app;
+				PRODUCT_NAME = RobinMail;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		376470AB9F064B1718917988 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS = YES;
+				CODE_SIGN_ENTITLEMENTS = Sources/RobinMail/RobinMail.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 3;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = RobinMail;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "RobinMail needs access to Apple Mail to import dragged emails.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 RobinMail. All rights reserved.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.robinmail.app;
+				PRODUCT_NAME = RobinMail;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		703D540091AF62A75338B6AF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.robinmail.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RobinMail.app/Contents/MacOS/RobinMail";
+			};
+			name = Debug;
+		};
+		786EF2AD25BE302B6F85AFC9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D0165BC4A89414140C1C6699 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E3B0E4CC4854F32FE9AE58C4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.robinmail.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RobinMail.app/Contents/MacOS/RobinMail";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3947224D5DCBBCCEE61ABDFC /* Build configuration list for PBXNativeTarget "RobinMail" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				376470AB9F064B1718917988 /* Debug */,
+				35A572DBFB81E5FD833F1CE8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C3DCF7E505B3CCF685071224 /* Build configuration list for PBXNativeTarget "RobinMailTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				703D540091AF62A75338B6AF /* Debug */,
+				E3B0E4CC4854F32FE9AE58C4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F0301FD9B4181B9B517F1552 /* Build configuration list for PBXProject "RobinMail" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				786EF2AD25BE302B6F85AFC9 /* Debug */,
+				D0165BC4A89414140C1C6699 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 540C79D81C124A201E7708D1 /* Project object */;
+}

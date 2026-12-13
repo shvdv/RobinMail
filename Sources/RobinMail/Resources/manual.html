@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RobinMail User Manual</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f5f6f8;
+  --bg-sidebar: #f0f1f4;
+  --text: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-muted: #86868b;
+  --border: #d2d2d7;
+  --accent: #0071e3;
+  --accent-light: #e8f2ff;
+  --green: #34c759;
+  --green-bg: #e8fae9;
+  --orange: #ff9500;
+  --orange-bg: #fff5e6;
+  --red: #ff3b30;
+  --red-bg: #ffe8e7;
+  --purple: #af52de;
+  --purple-bg: #f5e8ff;
+  --code-bg: #f0f0f3;
+  --table-header: #f5f6f8;
+  --table-stripe: #fafafa;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --sidebar-width: 260px;
+  --callout-radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1e;
+    --bg-alt: #2c2c2e;
+    --bg-sidebar: #232326;
+    --text: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --text-muted: #6e6e73;
+    --border: #3a3a3c;
+    --accent: #4da3ff;
+    --accent-light: #1a2e45;
+    --green: #30d158;
+    --green-bg: #1a3a1e;
+    --orange: #ff9f0a;
+    --orange-bg: #3a2a10;
+    --red: #ff453a;
+    --red-bg: #3a1a18;
+    --purple: #bf5af2;
+    --purple-bg: #2a1a3a;
+    --code-bg: #2c2c2e;
+    --table-header: #2c2c2e;
+    --table-stripe: #232326;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  padding: 24px 0;
+  z-index: 100;
+}
+.sidebar-logo {
+  padding: 0 20px 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.sidebar-logo h1 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.sidebar-logo .version {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.sidebar nav { padding: 0 12px; }
+.sidebar nav a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.4;
+  transition: background 0.15s, color 0.15s;
+}
+.sidebar nav a:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+.sidebar nav a.section-title {
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 14px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: default;
+}
+.sidebar nav a.section-title:hover { background: none; color: var(--text); }
+
+/* Main Content */
+.main {
+  margin-left: var(--sidebar-width);
+  max-width: 820px;
+  padding: 40px 48px 80px;
+}
+h2 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin: 48px 0 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+h2:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
+h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 32px 0 12px;
+  color: var(--text);
+}
+h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 24px 0 8px;
+  color: var(--text);
+}
+p { margin: 0 0 14px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin-bottom: 6px; }
+strong { font-weight: 600; }
+code {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Callout Boxes */
+.callout {
+  border-radius: var(--callout-radius);
+  padding: 14px 16px;
+  margin: 16px 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.callout .callout-title {
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+.callout.tip { background: var(--green-bg); border-left: 4px solid var(--green); }
+.callout.tip .callout-title { color: var(--green); }
+.callout.note { background: var(--accent-light); border-left: 4px solid var(--accent); }
+.callout.note .callout-title { color: var(--accent); }
+.callout.warning { background: var(--orange-bg); border-left: 4px solid var(--orange); }
+.callout.warning .callout-title { color: var(--orange); }
+.callout.privacy { background: var(--purple-bg); border-left: 4px solid var(--purple); }
+.callout.privacy .callout-title { color: var(--purple); }
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+}
+th, td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--table-header);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--text-secondary);
+}
+tr:nth-child(even) { background: var(--table-stripe); }
+
+/* Numbered Steps */
+.steps { counter-reset: step; list-style: none; padding-left: 0; margin: 16px 0; }
+.steps li {
+  counter-increment: step;
+  padding: 10px 0 10px 44px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+.steps li:last-child { border-bottom: none; }
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 10px;
+  width: 28px; height: 28px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.steps li .step-result {
+  display: block;
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* UI Mock Blocks */
+.ui-mock {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 16px 0;
+  font-size: 13px;
+}
+.ui-mock .mock-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.ui-mock .mock-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.ui-mock .mock-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ui-mock .mock-btn.secondary {
+  background: var(--bg-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.ui-mock .mock-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+}
+.ui-mock .mock-badge.green { background: var(--green); }
+.ui-mock .mock-badge.orange { background: var(--orange); }
+.ui-mock .mock-badge.red { background: var(--red); }
+.ui-mock .mock-badge.blue { background: var(--accent); }
+.ui-mock .mock-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  flex: 1;
+}
+.ui-mock .mock-step .num {
+  width: 22px; height: 22px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ui-mock .mock-step.done .num { background: var(--green); }
+.ui-mock .mock-step .label { font-weight: 500; }
+.ui-mock .mock-step .count { color: var(--text-muted); font-size: 12px; margin-left: auto; }
+
+.ui-mock .mock-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+.ui-mock .mock-table th {
+  background: var(--bg-sidebar);
+  padding: 6px 10px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+}
+.ui-mock .mock-table td {
+  padding: 6px 10px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Keyboard shortcut styling */
+kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 var(--border);
+}
+
+/* Glossary definition list */
+.glossary dt {
+  font-weight: 600;
+  margin-top: 12px;
+  color: var(--text);
+}
+.glossary dd {
+  margin-left: 0;
+  margin-bottom: 4px;
+  color: var(--text-secondary);
+  padding-left: 16px;
+}
+
+/* FAQ */
+details {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+details summary {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  list-style: none;
+}
+details summary::before {
+  content: "\25B6\FE0E ";
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-right: 6px;
+  display: inline-block;
+  transition: transform 0.2s;
+}
+details[open] summary::before { transform: rotate(90deg); }
+details summary::-webkit-details-marker { display: none; }
+details > div { padding: 8px 0 4px 20px; color: var(--text-secondary); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 24px 20px 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar Table of Contents -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <h1>RobinMail</h1>
+    <div class="version">User Manual &middot; 1.0.3</div>
+  </div>
+  <nav>
+    <a class="section-title">Getting Started</a>
+    <a href="#overview">Overview</a>
+    <a href="#quick-start">Quick Start</a>
+    <a href="#importing">Importing Email Files</a>
+
+    <a class="section-title">Core Concepts</a>
+    <a href="#fields">Understanding Extracted Fields</a>
+    <a href="#matching">Matching &amp; Merging</a>
+    <a href="#scoring">Confidence Scoring</a>
+    <a href="#duplicates">Potential Duplicates</a>
+
+    <a class="section-title">Working with Data</a>
+    <a href="#workflow">Post-Import Workflow</a>
+    <a href="#editing">Editing Contacts</a>
+    <a href="#filters">Filters, Exclusions &amp; Blacklist</a>
+    <a href="#exporting">Exporting</a>
+
+    <a class="section-title">Settings</a>
+    <a href="#settings">App Settings</a>
+    <a href="#company-mappings">Company Mappings</a>
+    <a href="#smart-grouping">Smart Domain Grouping</a>
+    <a href="#domain-aliases">Domain Aliases</a>
+    <a href="#folder-monitoring">Folder Monitoring</a>
+
+    <a class="section-title">Reference</a>
+    <a href="#privacy">Privacy &amp; Security</a>
+    <a href="#accessibility">Accessibility</a>
+    <a href="#performance">Performance</a>
+    <a href="#troubleshooting">Troubleshooting &amp; FAQs</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#support">Support</a>
+  </nav>
+</aside>
+
+<!-- Main Content -->
+<div class="main">
+
+<!-- 1. OVERVIEW -->
+<h2 id="overview">Overview</h2>
+<p>RobinMail extracts contact information from <code>.eml</code>, <code>.emlx</code>, and <code>.mbox</code> email files stored on your Mac. It reads email headers, parses signature blocks, and analyses inline thread content to build a clean, automatically deduplicated contact list you can export to CSV, vCard, or copy directly into a spreadsheet.</p>
+
+<h4>What RobinMail does</h4>
+<ul>
+  <li>Extracts names, email addresses, companies, job titles, domains, and LinkedIn profile URLs from local email files.</li>
+  <li>Groups contacts by domain and merges data from multiple emails belonging to the same person.</li>
+  <li>Scores each extracted field with a confidence level so you know what to trust.</li>
+  <li>Detects potential duplicates across different email addresses and suggests merges.</li>
+  <li>Guides you through a 4-step review workflow before export.</li>
+</ul>
+
+<h4>What RobinMail does <em>not</em> do</h4>
+<ul>
+  <li>It does not connect to any mail server, IMAP account, or cloud service.</li>
+  <li>It does not send, receive, or delete emails.</li>
+  <li>It does not upload your data anywhere &mdash; <strong>all processing is 100% local</strong>.</li>
+</ul>
+
+<div class="callout privacy">
+  <div class="callout-title">Privacy</div>
+  RobinMail never reads your mailbox directly. You choose which exported <code>.eml</code> files to import, and everything stays on your device.
+</div>
+
+<h4>Supported file types</h4>
+<table>
+  <tr><th>Format</th><th>Extension</th><th>Notes</th></tr>
+  <tr><td>Standard email message</td><td><code>.eml</code></td><td>Exported from Apple Mail, Outlook, Thunderbird, Gmail, etc.</td></tr>
+  <tr><td>Email message (alternative)</td><td><code>.emf</code></td><td>Same as <code>.eml</code>, used by some clients.</td></tr>
+  <tr><td>Apple Mail message</td><td><code>.emlx</code></td><td>Apple Mail's native format. Found in <code>~/Library/Mail/</code>. RobinMail automatically strips the byte-count header and trailing metadata.</td></tr>
+  <tr><td>Mailbox archive</td><td><code>.mbox</code></td><td>Contains multiple messages in a single file. Commonly exported from Apple Mail or Thunderbird.</td></tr>
+</table>
+
+<!-- 2. QUICK START -->
+<h2 id="quick-start">Quick Start</h2>
+<p>Get from zero to a clean contact list in under 5 minutes.</p>
+
+<ol class="steps">
+  <li>
+    <strong>Open RobinMail</strong> and click <strong>Import Emails</strong> in the toolbar (or press <kbd>&#8984;</kbd><kbd>O</kbd>).
+    <span class="step-result">The import dialog opens with a drag-and-drop zone.</span>
+  </li>
+  <li>
+    <strong>Drag a folder</strong> of <code>.eml</code> files onto the drop zone, or click <strong>Choose Folder</strong> to browse.
+    <span class="step-result">A progress bar appears. RobinMail parses each file and extracts contacts.</span>
+  </li>
+  <li>
+    <strong>Review Potential Duplicates</strong> &mdash; the workflow bar at the top shows how many potential duplicate groups were found. Click the <strong>Potential Duplicates</strong> button to review and merge.
+    <span class="step-result">For each group, pick which contact to keep (green checkmark), then click Merge.</span>
+  </li>
+  <li>
+    <strong>Check Data Conflicts</strong> &mdash; click the <strong>Data Conflicts</strong> button. For contacts where the app found multiple names or companies, pick the correct one.
+    <span class="step-result">The counter decreases as you resolve each conflict.</span>
+  </li>
+  <li>
+    <strong>Review Incomplete Contacts</strong> &mdash; click the <strong>Incomplete</strong> button. Fill in missing first names, last names, or companies.
+    <span class="step-result">Contacts are removed from the list as you complete them.</span>
+  </li>
+  <li>
+    <strong>Export</strong> &mdash; click <strong>Export</strong> in the workflow bar or press <kbd>&#8984;</kbd><kbd>E</kbd>. Choose CSV or vCard format and save.
+    <span class="step-result">Your clean contact list is ready for CRM import.</span>
+  </li>
+</ol>
+
+<div class="ui-mock">
+  <div class="mock-title">Post-Import Workflow Bar</div>
+  <div style="display:flex;gap:8px;">
+    <div class="mock-step done"><span class="num">&#10003;</span><span class="label">Potential Duplicates</span><span class="count">All clear</span></div>
+    <div class="mock-step"><span class="num">2</span><span class="label">Data Conflicts</span><span class="count">5 found</span></div>
+    <div class="mock-step"><span class="num">3</span><span class="label">Incomplete</span><span class="count">12 found</span></div>
+    <div class="mock-step"><span class="num">4</span><span class="label">Export</span><span class="count"></span></div>
+  </div>
+</div>
+
+<!-- 3. IMPORTING -->
+<h2 id="importing">Importing Email Files</h2>
+
+<h3>Methods of importing</h3>
+
+<h4>Drag and drop</h4>
+<p>Drag individual <code>.eml</code>, <code>.emlx</code>, or <code>.mbox</code> files, or entire folders from Finder onto the RobinMail window (or onto the drop zone in the import dialog). Folders are scanned recursively for supported files.</p>
+
+<h4>Choose Folder</h4>
+<p>Click <strong>Import Emails</strong> (<kbd>&#8984;</kbd><kbd>O</kbd>) in the toolbar and use the folder picker. RobinMail remembers your last 5 imported folders for quick access.</p>
+
+<h4>Re-importing</h4>
+<p>You can import additional folders at any time. New contacts are merged with existing ones &mdash; contacts with the same email address are merged (not duplicated), and new data with higher confidence replaces older data.</p>
+
+<div class="callout tip">
+  <div class="callout-title">Tip</div>
+  To export <code>.eml</code> files from Apple Mail, select messages, then go to <strong>File &rarr; Save As</strong> and choose "Raw Message Source". In Thunderbird, use <strong>File &rarr; Save As &rarr; File</strong>. For Apple Mail mailboxes, right-click a mailbox in the sidebar and choose <strong>Export Mailbox</strong> to get an <code>.mbox</code> file.
+</div>
+
+<h3>What gets extracted</h3>
+<p>RobinMail uses a 9-step extraction pipeline on each email:</p>
+<ol>
+  <li><strong>Email headers</strong> &mdash; From, To, and CC addresses with display names.</li>
+  <li><strong>Body form fields</strong> &mdash; structured data like "Name: John Smith" in the message body.</li>
+  <li><strong>Signature parsing</strong> &mdash; detects the signature block and extracts name, company, job title, LinkedIn URL, and phone numbers.</li>
+  <li><strong>Domain inference</strong> &mdash; derives a company name from the email domain (e.g., <code>acme.com</code> &rarr; "Acme").</li>
+  <li><strong>Cross-referencing</strong> &mdash; upgrades confidence when the signature confirms what the header says.</li>
+  <li><strong>Standalone signature contacts</strong> &mdash; picks up email addresses in the signature that differ from the header.</li>
+  <li><strong>Inline thread headers</strong> &mdash; extracts contacts from quoted "From:" / "Van:" / "Von:" / "De:" lines in email threads (supports English, Dutch, German, and French).</li>
+  <li><strong>Body contacts</strong> &mdash; any remaining structured contacts from the body get highest priority.</li>
+  <li><strong>LinkedIn association</strong> &mdash; scans the body for LinkedIn URLs and matches them to contacts by name or email.</li>
+</ol>
+
+<h3>Email frequency</h3>
+<p>RobinMail tracks how many emails each contact appeared in. This <strong>email frequency</strong> is shown as a sortable <strong>Emails</strong> column in the contacts table. Click the column header to sort by frequency and identify your most active contacts.</p>
+<p>Use the <strong>Most Active</strong> filter in the filter dropdown to show only contacts that appeared in 3 or more emails. The contact detail panel also displays the frequency count.</p>
+
+<h3>Common import problems</h3>
+<table>
+  <tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+  <tr><td>"No email files found"</td><td>The folder contains no <code>.eml</code>, <code>.emf</code>, <code>.emlx</code>, or <code>.mbox</code> files.</td><td>Check you exported emails in the correct format. RobinMail does not read <code>.msg</code> (Outlook proprietary) files.</td></tr>
+  <tr><td>Missing names</td><td>The From header only had an email address, with no display name and no signature block.</td><td>Use the <strong>Incomplete Contacts</strong> step (step 3) to fill in names manually.</td></tr>
+  <tr><td>Wrong company name</td><td>The company was inferred from the domain and doesn't match the real name.</td><td>Set up a <a href="#company-mappings">Company Mapping</a> in Settings.</td></tr>
+  <tr><td>Duplicate entries</td><td>The same person appears under two email addresses.</td><td>Use the <strong>Potential Duplicates</strong> step (step 1) to merge them.</td></tr>
+  <tr><td>Parsing errors shown</td><td>Some files had malformed headers or unsupported encoding.</td><td>The error count appears at the bottom of the table. These files were skipped. Check the Run Summary tab in the sidebar for details.</td></tr>
+</table>
+
+
+<!-- 4. UNDERSTANDING EXTRACTED FIELDS -->
+<h2 id="fields">Understanding Extracted Fields</h2>
+
+<table>
+  <tr><th>Field</th><th>Description</th><th>How it's derived</th></tr>
+  <tr>
+    <td><strong>Email</strong></td>
+    <td>The contact's email address.</td>
+    <td>Taken directly from From, To, or CC headers. Always available &mdash; it's the primary key for each contact.</td>
+  </tr>
+  <tr>
+    <td><strong>First Name</strong></td>
+    <td>Given name.</td>
+    <td>Parsed from the display name in the header (e.g., <code>"Jane Doe" &lt;jane@...&gt;</code>), or from the first line of a detected signature block, or from inline thread headers.</td>
+  </tr>
+  <tr>
+    <td><strong>Last Name</strong></td>
+    <td>Family name.</td>
+    <td>Same sources as First Name. Dutch prefixes like "van", "van der", "de" are preserved in the last name. The "Last, First" format is also recognised.</td>
+  </tr>
+  <tr>
+    <td><strong>Company</strong></td>
+    <td>Organisation name.</td>
+    <td>Three sources, in order of confidence: (1) Signature block line matching known company suffixes (GmbH, B.V., Ltd, Inc, etc.), (2) Company Mapping you set in Settings, (3) Inferred from the email domain. The highest-confidence source wins.</td>
+  </tr>
+  <tr>
+    <td><strong>Domain</strong></td>
+    <td>The part of the email after the @ sign.</td>
+    <td>Extracted directly from the email address. Used for grouping in the sidebar.</td>
+  </tr>
+  <tr>
+    <td><strong>Title</strong></td>
+    <td>Job title or role.</td>
+    <td>Extracted from the signature block if a line matches known title keywords (CEO, Director, Manager, Engineer, etc.).</td>
+  </tr>
+  <tr>
+    <td><strong>LinkedIn URL</strong></td>
+    <td>Link to the person's LinkedIn profile.</td>
+    <td>Detected in signature blocks or the email body. Matched to the correct contact by comparing the URL slug with the contact's name or email. Shown as a blue "in" badge in the table.</td>
+  </tr>
+  <tr>
+    <td><strong>Phone numbers</strong></td>
+    <td>One or more phone numbers.</td>
+    <td>Extracted from the sender's own signature block only. Numbers are normalised to digits and a leading <code>+</code> (e.g. <code>+31612345678</code>). Fax numbers are excluded. Only numbers with 7&ndash;15 digits are accepted (E.164 standard). Quoted replies and forwarded content are ignored, so only phone numbers belonging to the signature's contact are captured.</td>
+  </tr>
+  <tr>
+    <td><strong>Tags</strong></td>
+    <td>User-managed labels.</td>
+    <td>Assigned by you &mdash; not extracted. Tags appear as coloured pills in the table and can be used for filtering and organising.</td>
+  </tr>
+</table>
+
+<div class="callout note">
+  <div class="callout-title">Note</div>
+  Physical addresses are not currently extracted. If you need this field, you can add it as a note in the detail panel.
+</div>
+
+
+<!-- 5. MATCHING AND MERGING -->
+<h2 id="matching">Matching &amp; Merging Contacts</h2>
+<p>When you import a batch of emails, the same person often appears in multiple messages &mdash; sometimes with slightly different data. RobinMail automatically merges these into a single contact record.</p>
+
+<h3>Automatic deduplication during import</h3>
+<p>After extraction, contacts are automatically deduplicated by <strong>lowercased email address</strong>. All entries sharing the same email are merged into one contact. During the merge:</p>
+<ul>
+  <li>The value with the <strong>highest confidence score</strong> wins for each field (name, company).</li>
+  <li>Full first names are preferred over initials (e.g., "Marcus" beats "M.").</li>
+  <li>Source files, evidence records, and tags are combined.</li>
+  <li>LinkedIn URLs are kept from whichever record has one.</li>
+  <li>First-seen and last-seen dates are updated to the earliest and latest respectively.</li>
+</ul>
+
+<h4>Example: same-email merge</h4>
+<div class="ui-mock">
+  <div class="mock-title">Before merge (2 records, same email)</div>
+  <table class="mock-table">
+    <tr><th>Email</th><th>First</th><th>Last</th><th>Company</th><th>Source</th></tr>
+    <tr><td>m.hendriks@brightlabs.example</td><td>M.</td><td>Hendriks</td><td>BrightLabs</td><td>Email #1 header</td></tr>
+    <tr><td>m.hendriks@brightlabs.example</td><td>Marcus</td><td>Hendriks</td><td>BrightLabs B.V.</td><td>Email #2 signature</td></tr>
+  </table>
+  <div class="mock-title" style="margin-top:12px;">After merge (1 record)</div>
+  <table class="mock-table">
+    <tr><th>Email</th><th>First</th><th>Last</th><th>Company</th><th>Confidence</th></tr>
+    <tr><td>m.hendriks@brightlabs.example</td><td>Marcus</td><td>Hendriks</td><td>BrightLabs B.V.</td><td>Name: High &middot; Company: High</td></tr>
+  </table>
+</div>
+
+<h3>Cross-email potential duplicate detection</h3>
+<p>The same person might also email from different addresses (work + personal, old domain + new domain). Unlike automatic deduplication (which only merges contacts with the <em>same</em> email), the Potential Duplicates detector looks across <em>different</em> email addresses and compares:</p>
+
+<table>
+  <tr><th>Signal</th><th>Points</th><th>Example</th></tr>
+  <tr><td>Exact full name match</td><td>+40</td><td>"Emily Watson" = "Emily Watson"</td></tr>
+  <tr><td>Similar name (&ge;90%)</td><td>+35</td><td>"Nathalie Dubois" &asymp; "Natalie Dubois"</td></tr>
+  <tr><td>Similar name (80&ndash;90%)</td><td>+25</td><td>"Tom" &asymp; "Thomas"</td></tr>
+  <tr><td>Same email local part</td><td>+40</td><td>tom.bakker@old.example &amp; tom.bakker@new.example</td></tr>
+  <tr><td>Same name + same domain</td><td>+30</td><td>Both @brightlabs.example</td></tr>
+  <tr><td>Initial expansion</td><td>+20</td><td>"M. Hendriks" matches "Marcus Hendriks"</td></tr>
+  <tr><td>Same domain (non-free)</td><td>+15</td><td>Both @voltapower.nl</td></tr>
+  <tr><td>Same company name</td><td>+10</td><td>Both "BrightLabs B.V."</td></tr>
+  <tr><td>Overlapping source files</td><td>+5</td><td>Found in the same email thread</td></tr>
+</table>
+
+<p>Points are added up. Higher totals mean a more confident match. Public email domains (gmail.com, outlook.com, etc.) do not get the domain bonus, since many unrelated people share those domains.</p>
+
+
+<!-- 6. CONFIDENCE SCORING -->
+<h2 id="scoring">Confidence Scoring</h2>
+<p>Every extracted name and company has a <strong>confidence level</strong> that tells you how reliably RobinMail identified the data. This helps you decide which contacts need manual review and which you can trust.</p>
+
+<h3>Confidence levels</h3>
+<table>
+  <tr><th>Level</th><th>Meaning</th><th>When it's assigned</th></tr>
+  <tr>
+    <td><span class="mock-badge green" style="font-size:12px;">High</span></td>
+    <td>Strong evidence from multiple sources or a definitive source.</td>
+    <td>Signature confirms header name; company mapping from Settings; signature company matches domain.</td>
+  </tr>
+  <tr>
+    <td><span class="mock-badge orange" style="font-size:12px;">Medium</span></td>
+    <td>Reasonable evidence from a single good source.</td>
+    <td>Name from a display name in the From header; company from signature with known suffix.</td>
+  </tr>
+  <tr>
+    <td><span class="mock-badge red" style="font-size:12px;">Low</span></td>
+    <td>Inferred or heuristic &mdash; may need verification.</td>
+    <td>Company guessed from domain (e.g., acme.com &rarr; "Acme"); name parsed from email local part (john.doe &rarr; "John Doe").</td>
+  </tr>
+  <tr>
+    <td><span style="color:var(--text-muted);">None</span></td>
+    <td>No data available for this field.</td>
+    <td>No name found anywhere; no company could be determined.</td>
+  </tr>
+</table>
+
+<h3>How confidence is determined</h3>
+<p>Confidence is assigned per field at each step of the extraction pipeline. When data from multiple sources is merged, the <strong>highest confidence wins</strong>. The key rules are:</p>
+
+<ul>
+  <li><strong>Header name + matching signature name</strong> &rarr; Name confidence elevated to <strong>High</strong>.</li>
+  <li><strong>Signature company containing a known suffix</strong> (Inc, Ltd, GmbH, B.V., etc.) &rarr; Company confidence <strong>High</strong>.</li>
+  <li><strong>Company Mapping in Settings</strong> overrides all other company values &rarr; Company confidence <strong>High</strong>.</li>
+  <li><strong>Domain inference</strong> alone (no signature, no mapping) &rarr; Company confidence <strong>Low</strong>.</li>
+  <li><strong>Inline thread headers</strong> (quoted From:/Van: lines) &rarr; Name confidence <strong>Medium</strong>.</li>
+</ul>
+
+<h3>Worked examples</h3>
+
+<h4>Example 1: Well-structured business email</h4>
+<div class="ui-mock">
+  <div class="mock-title">Input evidence</div>
+  <table class="mock-table">
+    <tr><th>Source</th><th>Field</th><th>Value</th></tr>
+    <tr><td>From header</td><td>Name</td><td>Emily Watson</td></tr>
+    <tr><td>Signature</td><td>Name</td><td>Emily Watson</td></tr>
+    <tr><td>Signature</td><td>Company</td><td>Nordic Solutions AB</td></tr>
+    <tr><td>Domain inference</td><td>Company</td><td>Nordicsolutions</td></tr>
+  </table>
+  <div class="mock-title" style="margin-top:10px;">Result</div>
+  <p style="margin:4px 0;"><strong>Name:</strong> Emily Watson &mdash; <span class="mock-badge green" style="font-size:11px;">High</span> (header confirmed by signature)</p>
+  <p style="margin:4px 0;"><strong>Company:</strong> Nordic Solutions AB &mdash; <span class="mock-badge green" style="font-size:11px;">High</span> (signature company contains "AB", matches domain)</p>
+</div>
+
+<h4>Example 2: Minimal email, no signature</h4>
+<div class="ui-mock">
+  <div class="mock-title">Input evidence</div>
+  <table class="mock-table">
+    <tr><th>Source</th><th>Field</th><th>Value</th></tr>
+    <tr><td>From header</td><td>Email only</td><td>j.devries@outlook.com</td></tr>
+  </table>
+  <div class="mock-title" style="margin-top:10px;">Result</div>
+  <p style="margin:4px 0;"><strong>Email:</strong> j.devries@outlook.com (always captured)</p>
+  <p style="margin:4px 0;"><strong>Name:</strong> <em>(empty)</em> &mdash; <span style="color:var(--text-muted);">None</span> (no display name in the From header, and no signature found; the email local part &ldquo;j.devries&rdquo; is not used because many addresses are unreliable, e.g. sales@, info@)</p>
+  <p style="margin:4px 0;"><strong>Company:</strong> <em>(empty)</em> &mdash; <span style="color:var(--text-muted);">None</span> (outlook.com is a public email domain like Gmail or Yahoo &mdash; no company can be inferred from the domain)</p>
+</div>
+<p style="font-size:13px; color:var(--text-muted); margin-top:6px;">This contact appears in your table with the email address filled in but blank Name and Company fields. You can fill them in manually during <strong>Step 3: Review Incomplete</strong>.</p>
+
+<h4>Example 3: Company mapping overrides domain inference</h4>
+<div class="ui-mock">
+  <div class="mock-title">Input evidence</div>
+  <table class="mock-table">
+    <tr><th>Source</th><th>Field</th><th>Value</th></tr>
+    <tr><td>From header</td><td>Name</td><td>Karel Smit</td></tr>
+    <tr><td>Domain inference</td><td>Company</td><td>Techstart</td></tr>
+    <tr><td>Settings mapping</td><td>Company</td><td>TechStart B.V.</td></tr>
+  </table>
+  <div class="mock-title" style="margin-top:10px;">Result</div>
+  <p style="margin:4px 0;"><strong>Name:</strong> Karel Smit &mdash; <span class="mock-badge orange" style="font-size:11px;">Medium</span> (header only, no signature confirmation)</p>
+  <p style="margin:4px 0;"><strong>Company:</strong> TechStart B.V. &mdash; <span class="mock-badge green" style="font-size:11px;">High</span> (Settings mapping always wins)</p>
+</div>
+
+
+<!-- 7. POTENTIAL DUPLICATES -->
+<h2 id="duplicates">Potential Duplicates</h2>
+<p>Potential duplicate detection finds contacts who are likely the <strong>same person but with different email addresses</strong>. This is different from the automatic same-email merge that happens during import.</p>
+
+<h3>When does it run?</h3>
+<p>Potential duplicate detection runs automatically after every import. The result appears in the workflow bar as step 1. You can also re-scan manually from the Potential Duplicates dashboard. During scanning, a live progress indicator shows how many contact pairs have been checked (e.g., "Checking email patterns&hellip; 1,234 / 5,000 pairs").</p>
+
+<h3>What counts as a potential duplicate?</h3>
+<p>Two contacts are flagged as potential duplicates when their combined match score (from the <a href="#matching">scoring table above</a>) is high enough. The app shows three confidence bands:</p>
+
+<table>
+  <tr><th>Confidence</th><th>Meaning</th><th>Recommended action</th></tr>
+  <tr><td><span class="mock-badge green" style="font-size:12px;">High</span></td><td>Very likely the same person. Strong name + domain evidence.</td><td>Merge confidently.</td></tr>
+  <tr><td><span class="mock-badge orange" style="font-size:12px;">Medium</span></td><td>Probably the same person. Some signals match.</td><td>Review before merging.</td></tr>
+  <tr><td><span class="mock-badge red" style="font-size:12px;">Low</span></td><td>Possibly related. Weak signals only.</td><td>Check carefully &mdash; may be a false positive. Use "Not a Match" if wrong.</td></tr>
+</table>
+
+<h3>How to review potential duplicates</h3>
+<ol class="steps">
+  <li>Open the <strong>Potential Duplicates</strong> dashboard (step 1 in the workflow bar, or the toolbar button).</li>
+  <li>Each group shows the contacts side by side. The app pre-selects the contact with the most data as the primary (green checkmark).</li>
+  <li>Click a different row if you want to change which contact to keep.</li>
+  <li>Click <strong>Merge</strong> to combine all others into the primary. Secondary email addresses are saved in the notes field.</li>
+  <li>If the match is wrong, click <strong>Not a Match</strong>. That pair is remembered and won't be flagged again.</li>
+</ol>
+
+<div class="callout tip">
+  <div class="callout-title">Tip</div>
+  Use the filter buttons (All / High / Medium / Low) to focus on the most confident matches first. When there are many groups, the dashboard shows 50 at a time &mdash; click <strong>Show More</strong> at the bottom to load the next batch.
+</div>
+
+<h3>How matching accuracy works</h3>
+<p>To prevent false positives, RobinMail uses a two-tier matching system:</p>
+<ul>
+  <li><strong>High-confidence matches</strong> (exact name match, same name + same domain) are chained transitively &mdash; if A matches B and B matches C, all three are grouped together.</li>
+  <li><strong>Fuzzy matches</strong> (same email local part, similar name, initial expansion) are kept as standalone pairs and are <em>not</em> chained. This prevents contacts with no name from accidentally bridging two unrelated people into the same group.</li>
+</ul>
+<p>Additionally, when both contacts have a full name (first + last), the last names must be at least 80% similar for a same-local-part match to count. This avoids grouping "Peter Johnson" with "Peter Williams" just because both use <code>peter@</code>.</p>
+
+
+<!-- POST-IMPORT WORKFLOW -->
+<h2 id="workflow">Post-Import Workflow</h2>
+<p>After importing, RobinMail shows a 4-step workflow bar at the top of the contacts table. Each step must be completed (or has zero issues) before the next one unlocks.</p>
+
+<h3>Step 1: Review Potential Duplicates</h3>
+<p>Merge contacts that represent the same person across different email addresses. See <a href="#duplicates">Potential Duplicates</a> above.</p>
+
+<h3>Step 2: Check Data Conflicts</h3>
+<p>Some contacts may have conflicting evidence &mdash; for example, one email says the person's name is "Nathalie Dubois" while another says "Natalie Dubois". This step shows all contacts where the extracted data disagrees.</p>
+<p>For each conflict you can:</p>
+<ul>
+  <li><strong>Keep</strong> &mdash; confirm the current value is correct (for this contact only).</li>
+  <li><strong>Switch</strong> &mdash; switch to an alternative value. For company conflicts, this also creates a <a href="#company-mappings">Company Mapping</a> for the domain, so all contacts from that domain are updated automatically.</li>
+  <li><strong>Double-click</strong> the current value to edit it inline. Press <kbd>Return</kbd> to save or <kbd>Escape</kbd> to cancel.</li>
+</ul>
+
+<div class="callout note">
+  <div class="callout-title">Note</div>
+  Any company mappings you've configured in Settings are automatically applied when you open this view. This may resolve some conflicts before you even start reviewing.
+</div>
+
+<div class="callout tip">
+  <div class="callout-title">Tip</div>
+  To correct a value that isn't listed as an alternative, double-click the current value to edit it inline. This works for both name and company conflicts.
+</div>
+
+<h3>Step 3: Review Incomplete Contacts</h3>
+<p>Contacts missing a first name, last name, or company are shown here for quick editing. This includes contacts with only a first name but no last name (or vice versa). You can:</p>
+<ul>
+  <li><strong>Save</strong> &mdash; fill in the missing fields and save.</li>
+  <li><strong>Skip</strong> &mdash; hide this contact for now (you can show skipped contacts later).</li>
+</ul>
+<p>Use the filter buttons to focus on <strong>Incomplete Name</strong> or <strong>Missing Company</strong> separately.</p>
+
+<h3>Step 4: Export</h3>
+<p>Once the first three steps are resolved, export your clean contact list. See <a href="#exporting">Exporting</a>.</p>
+
+
+<!-- EDITING CONTACTS -->
+<h2 id="editing">Editing Contacts</h2>
+<p>There are two ways to edit a contact's name in RobinMail:</p>
+
+<h3>Inline editing in the table</h3>
+<p><strong>Double-click</strong> a first name or last name cell directly in the contacts table to edit it inline. Both the first name and last name fields become editable at the same time, since you often need to correct both together.</p>
+<ul>
+  <li>Press <kbd>Return</kbd> to save your changes.</li>
+  <li>Press <kbd>Escape</kbd> to cancel without saving.</li>
+  <li>Clicking a different row automatically saves any pending edit.</li>
+</ul>
+
+<h3>Detail panel editing</h3>
+<p>Click a contact in the table to select it. The detail panel on the right shows all editable fields: first name, last name, company, title, and notes. Changes are saved automatically when you navigate to a different contact, or you can press <kbd>Return</kbd> in any field to save immediately.</p>
+
+<div class="callout note">
+  <div class="callout-title">Note</div>
+  Contacts you edit manually are marked as "user edited". This protects your changes &mdash; if you re-import the same email files, RobinMail will not overwrite your manual edits with extracted data.
+</div>
+
+<h3>Deleting contacts</h3>
+<p>To delete contacts, first select them using the checkboxes in the table, then click the <strong>Delete</strong> button (trash icon) in the toolbar. A confirmation dialog shows how many contacts will be deleted. You can also use the <strong>Delete Selected</strong> link above the table.</p>
+
+<p>By default, deleted contacts stay deleted: RobinMail remembers them and leaves them out of later imports. To have deleted contacts come back when you import emails that contain them, turn off <strong>Keep deleted contacts deleted</strong> in <strong>Settings &rarr; Import</strong>. Only the contacts that come back are taken off the list, so if you turn the setting on again, the others stay deleted. The same tab has <strong>Forget Deleted Contacts</strong>, which clears the remembered list once.</p>
+
+
+<!-- 8. FILTERS, EXCLUSIONS, BLACKLIST -->
+<h2 id="filters">Filters, Exclusions &amp; Blacklist</h2>
+
+<h3>Table filters</h3>
+<p>The filter dropdown above the contacts table lets you narrow the view:</p>
+<table>
+  <tr><th>Filter</th><th>Shows</th></tr>
+  <tr><td>All</td><td>Every contact.</td></tr>
+  <tr><td>Incomplete Name</td><td>Contacts with a missing or incomplete name (first name only, last name only, or both missing).</td></tr>
+  <tr><td>Missing Company</td><td>Contacts with an empty company field.</td></tr>
+  <tr><td>Personal</td><td>Contacts from public email domains (Gmail, Outlook, Yahoo, etc.).</td></tr>
+  <tr><td>Corporate</td><td>Contacts from company domains.</td></tr>
+</table>
+<p>You can also type in the <strong>search bar</strong> to filter by name, email, company, or domain.</p>
+
+<h3>Hiding contacts (exclusions)</h3>
+<p>To remove unwanted contacts from your results without deleting them permanently:</p>
+<ul>
+  <li><strong>Hide a single email</strong> &mdash; select the contact in the detail panel and click <strong>Hide Email</strong>.</li>
+  <li><strong>Hide an entire domain</strong> &mdash; click <strong>Hide Domain</strong> in the detail panel to remove all contacts from that domain.</li>
+  <li><strong>Hide in bulk</strong> &mdash; select multiple contacts using checkboxes, then click <strong>Hide Selected</strong> (eye icon).</li>
+</ul>
+<p>Hidden items are stored in a persistent blacklist. On future imports, any matching emails or domains are automatically skipped.</p>
+
+<h3>Managing hidden items</h3>
+<p>Click the <strong>Hidden</strong> button in the toolbar to open the Hidden Items manager. You can view and restore existing items, or manually add new ones, across three categories:</p>
+<ul>
+  <li><strong>Domains</strong> &mdash; entire domains you've hidden. Type a domain in the text field and click <strong>Add</strong> to hide it.</li>
+  <li><strong>Emails</strong> &mdash; individual email addresses. Type an email address and click <strong>Add</strong>.</li>
+  <li><strong>Patterns</strong> &mdash; wildcard patterns for advanced filtering (e.g. <code>*@newsletter.example.com</code>). Type a pattern and click <strong>Add</strong>.</li>
+</ul>
+<p>Click <strong>Restore</strong> next to any item to un-hide it.</p>
+
+<div class="callout tip">
+  <div class="callout-title">Tip</div>
+  Common addresses to hide: <code>noreply@</code>, <code>mailer-daemon@</code>, <code>notifications@</code>, and internal distribution lists. You can also hide public email domains if you only want corporate contacts.
+</div>
+
+<h3>How the allowlist and hidden list interact</h3>
+<p>RobinMail has two separate filtering systems. They work independently but follow clear priority rules so you always know what to expect.</p>
+
+<table>
+  <tr><th>List</th><th>What it does</th><th>Where to manage</th></tr>
+  <tr><td><strong>Allowlist</strong></td><td>When enabled, only contacts from domains on this list are kept. Everything else is ignored.</td><td>Settings &rarr; Allowlist</td></tr>
+  <tr><td><strong>Hidden list</strong></td><td>Hides specific domains, email addresses, or wildcard patterns. Always active, regardless of allowlist mode.</td><td>Toolbar &rarr; Hidden Items</td></tr>
+</table>
+
+<h4>Priority rules</h4>
+<p>When both lists are in play, RobinMail applies them in this order:</p>
+<ol>
+  <li><strong>Allowlist gate</strong> (only when allowlist mode is ON) &mdash; If the domain is not on your allowlist, the contact is excluded. Public email domains (Gmail, Outlook, etc.) pass through automatically when the "Also allow public email domains" option is enabled.</li>
+  <li><strong>Allowlist overrides hidden domains</strong> &mdash; If you explicitly added a domain to the allowlist, that domain will <em>not</em> be hidden, even if it also appears on the hidden-domains list. This prevents conflicts between the two lists.</li>
+  <li><strong>Hidden list applies normally</strong> &mdash; For all other domains, the hidden-domains, hidden-emails, and hidden-patterns lists are checked as usual.</li>
+  <li><strong>Individual email exclusions always apply</strong> &mdash; Even if a domain is allowed, a specific email address on the hidden list (e.g. <code>noreply@example.com</code>) is still hidden.</li>
+</ol>
+
+<h4>When do changes take effect?</h4>
+<p>Both the allowlist and the hidden list are checked <strong>during import</strong>. If you change these settings after importing, the contacts already in your list are not affected. To apply the new settings, <strong>re-import</strong> your email files.</p>
+<p>The exception is hiding from the toolbar: when you click "Hide Email" or "Hide Domain" on an existing contact, that contact is removed immediately.</p>
+
+<div class="callout note">
+  <div class="callout-title">Public email domains</div>
+  The <strong>"Also allow public email domains"</strong> option (on by default) only applies when <strong>allowlist mode is ON</strong>. It automatically treats common providers like Gmail, Outlook, Yahoo, and Hotmail as allowed, so you don't have to add them to your allowlist one by one. When allowlist mode is off, public domains follow the normal hidden-list rules &mdash; you can hide or show them just like any other domain.
+</div>
+
+
+<!-- 9. EXPORTING -->
+<h2 id="exporting">Exporting</h2>
+
+<h3>Export formats</h3>
+<table>
+  <tr><th>Format</th><th>Best for</th><th>Shortcut</th></tr>
+  <tr><td><strong>CSV</strong></td><td>CRM import (HubSpot, Salesforce, Pipedrive), Google Contacts, Numbers.</td><td><kbd>&#8984;</kbd><kbd>E</kbd></td></tr>
+  <tr><td><strong>CSV for Excel</strong></td><td>Opening directly in Excel. Phone numbers keep their leading + and 0, and values that Excel would treat as a formula are shown as text.</td><td>Toolbar &rarr; Export &rarr; CSV for Excel</td></tr>
+  <tr><td><strong>vCard</strong></td><td>Apple Contacts, Outlook, phone address books.</td><td>Toolbar &rarr; Export &rarr; vCard</td></tr>
+  <tr><td><strong>Copy to Clipboard</strong></td><td>Pasting into spreadsheets, documents, or emails. Copies a tab-separated table to your clipboard.</td><td><kbd>&#8984;</kbd><kbd>&#8679;</kbd><kbd>C</kbd> or Export &rarr; Copy to Clipboard</td></tr>
+</table>
+
+<h3>CSV column definitions</h3>
+<table>
+  <tr><th>Column</th><th>Description</th><th>Example</th></tr>
+  <tr><td>Email</td><td>Primary email address.</td><td>emily.watson@nordicsolutions.example</td></tr>
+  <tr><td>First Name</td><td>Given name.</td><td>Emily</td></tr>
+  <tr><td>Last Name</td><td>Family name.</td><td>Watson</td></tr>
+  <tr><td>Company</td><td>Organisation name.</td><td>Nordic Solutions AB</td></tr>
+  <tr><td>Domain</td><td>Email domain.</td><td>nordicsolutions.example</td></tr>
+  <tr><td>Tags</td><td>Semicolon-separated tags.</td><td>Partner; Europe</td></tr>
+  <tr><td>LinkedIn</td><td>LinkedIn profile URL.</td><td>https://linkedin.com/in/emilywatson</td></tr>
+  <tr><td>Phone 1, Phone 2, &hellip;</td><td>Phone numbers extracted from the signature. Each number gets its own column. The number of columns adapts to the maximum phone count across all contacts.</td><td>+31612345678</td></tr>
+</table>
+
+<p><strong>Encoding:</strong> UTF-8 with comma delimiter. Fields containing commas, quotes, or newlines are wrapped in double quotes. Internal quotes are escaped as <code>""</code>.</p>
+
+<h3>What gets exported</h3>
+<ul>
+  <li>If you have <strong>contacts selected</strong> (checkboxes), only those contacts are exported.</li>
+  <li>If <strong>nothing is selected</strong>, all currently filtered contacts are exported.</li>
+</ul>
+
+<div class="callout tip">
+  <div class="callout-title">Tip</div>
+  CSV files are saved as UTF-8 with a byte order mark, so Excel shows accented names correctly when you double-click the file. To open a CSV in Excel, use <strong>Export &rarr; CSV for Excel</strong>: it also keeps phone numbers exactly as shown in RobinMail.
+</div>
+
+<h3>Incremental export</h3>
+<p>The incremental exporter lets you merge newly extracted contacts into an existing contact list. It matches by email address and only updates fields where the new data has higher confidence. Contacts not found in the new batch remain unchanged.</p>
+
+
+<!-- SETTINGS -->
+<h2 id="settings">App Settings</h2>
+<p>Open Settings with <kbd>&#8984;</kbd><kbd>,</kbd> or the gear icon in the toolbar.</p>
+
+<h3>Appearance</h3>
+<p>Choose between <strong>System</strong> (follows macOS), <strong>Light</strong>, or <strong>Dark</strong> mode.</p>
+
+<h3>Tags</h3>
+<p>Manage your tag library. Tags are user-defined labels you can assign to contacts for organisation. You can add, rename, or delete tags here. Each tag gets an automatically assigned colour.</p>
+
+<h3>Allowlist</h3>
+<p>When enabled, <strong>only</strong> contacts from domains on the allowlist are kept during import. All other domains are ignored. This is useful when you only want contacts from specific companies.</p>
+<ul>
+  <li><strong>Enable allowlist mode</strong> &mdash; turns allowlist filtering on or off. Changes only take effect on the next import.</li>
+  <li><strong>Also allow public email domains</strong> &mdash; when enabled (default), common public email domains (Gmail, Outlook, Hotmail, Yahoo, etc.) pass through automatically in allowlist mode, so you don't need to add them one by one. This option has no effect when allowlist mode is off. Turn it off if you <em>only</em> want contacts from the specific company domains on your list.</li>
+  <li><strong>Add allowed domain</strong> &mdash; type a domain name and click Add to include it in the allowlist.</li>
+</ul>
+<p>If a domain is on both the allowlist and the hidden list, the allowlist wins &mdash; the domain will not be hidden. See <a href="#hiding">Hiding contacts</a> for the full priority rules and examples.</p>
+
+
+<h2 id="company-mappings">Company Mappings</h2>
+<p>Company mappings let you override the automatically inferred company name for a specific domain. This is the most effective way to ensure consistent, correct company names across all your contacts.</p>
+
+<h4>How to add a mapping</h4>
+<ol class="steps">
+  <li>Open <strong>Settings</strong> (<kbd>&#8984;</kbd><kbd>,</kbd>) and go to the <strong>Company Mapping</strong> tab.</li>
+  <li>Enter the <strong>domain</strong> (e.g., <code>brightlabs.example</code>) and the <strong>preferred company name</strong> (e.g., "BrightLabs B.V.").</li>
+  <li>Optionally select a <strong>tag</strong> to auto-assign to all contacts from this domain.</li>
+  <li>Click <strong>Add</strong>. The mapping is applied immediately to all existing contacts on that domain.</li>
+</ol>
+
+<p>Mappings are also created automatically when you resolve a company conflict in the Data Conflicts view using <strong>Switch</strong>.</p>
+
+<div class="callout note">
+  <div class="callout-title">Note</div>
+  Company mappings always override domain inference and signature extraction. They set the company confidence to <strong>High</strong>. If you've manually edited a contact (it's marked as "user edited"), the mapping will not overwrite your manual edit.
+</div>
+
+
+<h2 id="smart-grouping">Smart Domain Grouping</h2>
+<p>When a company uses multiple domains (e.g. <code>acme.com</code>, <code>acme.nl</code>, <code>acme.co.uk</code>), they appear as separate entries in the sidebar. Smart Domain Grouping detects these related domains and lets you group them under one company name with a single click.</p>
+
+<h4>How to use</h4>
+<ol class="steps">
+  <li>Open <strong>Settings</strong> (<kbd>&#8984;</kbd><kbd>,</kbd>) and go to the <strong>Smart Grouping</strong> tab.</li>
+  <li>Click <strong>Scan for Domain Groups</strong>. RobinMail analyses all your domains and finds groups that share the same base name.</li>
+  <li>For each suggestion, you see the proposed company name, the related domains, and their contact counts.</li>
+  <li>Click <strong>Apply</strong> to assign the company name to all domains in the group (creates company mappings automatically). Click <strong>Dismiss</strong> to hide suggestions you don't need.</li>
+</ol>
+
+<div class="callout tip">
+  <div class="callout-title">How it works</div>
+  Smart Grouping strips the TLD from each domain to find the base name. It handles multi-part TLDs like <code>.co.uk</code> and <code>.com.au</code> correctly. Free email providers (Gmail, Outlook, Yahoo, etc.) are excluded. Domains that already have a company mapping are skipped.
+</div>
+
+<h2 id="domain-aliases">Domain Aliases</h2>
+<p>When a company changes its domain name (e.g., <code>techstart-old.example</code> &rarr; <code>techstart.example</code>), domain aliases let you map the old domain to the new one. This ensures contacts from both domains are treated as the same company and can be merged.</p>
+
+<div class="callout warning">
+  <div class="callout-title">Warning</div>
+  Domain aliases change the email address itself (e.g., <code>karel@techstart-old.example</code> becomes <code>karel@techstart.example</code>). The local part before the @ is not changed. If two contacts end up with the same email after conversion, they are automatically merged.
+</div>
+
+
+<!-- FOLDER MONITORING -->
+<h2 id="folder-monitoring">Folder Monitoring</h2>
+<p>Folder Monitoring automatically watches a folder on your Mac for new email files and imports them without manual intervention. This is ideal if your email client continuously exports messages to a local folder.</p>
+
+<h3>Setting up folder monitoring</h3>
+<ol class="steps">
+  <li>Open <strong>Settings</strong> (<kbd>&#8984;</kbd><kbd>,</kbd>) and go to the <strong>Folder Monitor</strong> tab.</li>
+  <li>Click <strong>Choose Folder</strong> and select the folder you want to monitor.</li>
+  <li>Choose how often to <strong>also check</strong> as a backup (1 minute, 5 minutes, 15 minutes, 30 minutes, or 1 hour).</li>
+  <li>Toggle <strong>Enable Monitoring</strong> to start watching for new files.</li>
+</ol>
+
+<h3>How it works</h3>
+<ul>
+  <li><strong>Baseline scan:</strong> When you first enable monitoring, RobinMail marks all existing files in the folder as "already seen" without importing them. Only truly new files added after enabling are auto-imported.</li>
+  <li><strong>Instant pick-up:</strong> RobinMail is notified by macOS as soon as files in the folder (or any folder inside it) change, and imports new <code>.eml</code>, <code>.emf</code>, <code>.emlx</code>, or <code>.mbox</code> files within a few seconds.</li>
+  <li><strong>Backup check:</strong> At the chosen interval RobinMail also checks the folder itself, which catches changes macOS does not report, for example on some network drives.</li>
+  <li><strong>Growing mbox files:</strong> If an <code>.mbox</code> file's size changes, it is re-processed to pick up new messages.</li>
+  <li><strong>One import at a time:</strong> If a manual import is already in progress, the check is skipped and new files are picked up by the next one. Starting a second import by hand while one is running shows a message instead.</li>
+  <li><strong>Toolbar indicator:</strong> A green folder icon appears in the toolbar when monitoring is active.</li>
+</ul>
+
+<h3>Managing monitored folders</h3>
+<p>The Folder Monitor settings tab shows:</p>
+<ul>
+  <li>The currently monitored folder path and its status.</li>
+  <li>A <strong>Scan Now</strong> button to trigger an immediate check.</li>
+  <li>A <strong>Clear History</strong> button to reset the processed file tracking, so all files in the folder will be treated as new on the next scan.</li>
+</ul>
+
+<div class="callout tip">
+  <div class="callout-title">Tip</div>
+  Folder access is persisted using security-scoped bookmarks, so the monitored folder remains accessible even after restarting RobinMail. If the bookmark becomes stale (e.g., the folder was moved), you will be prompted to re-select the folder.
+</div>
+
+
+<!-- PRIVACY & SECURITY -->
+<h2 id="privacy">Privacy &amp; Security</h2>
+
+<div class="callout privacy">
+  <div class="callout-title">Privacy</div>
+  RobinMail processes everything on your Mac. No data is sent to any server, cloud service, or third party. There is no account, no login, and no telemetry.
+</div>
+
+<h4>What is stored locally</h4>
+<table>
+  <tr><th>Data</th><th>Location</th><th>Purpose</th></tr>
+  <tr><td>Company mappings</td><td><code>~/Library/Application&nbsp;Support/RobinMail/</code></td><td>Persisted domain &rarr; company overrides.</td></tr>
+  <tr><td>Blacklist</td><td>Same directory</td><td>Hidden emails, domains, and patterns.</td></tr>
+  <tr><td>Tags</td><td>Same directory</td><td>Your tag library.</td></tr>
+  <tr><td>Domain aliases</td><td>Same directory</td><td>Old &rarr; new domain mappings.</td></tr>
+  <tr><td>Dismissed potential duplicates</td><td>Same directory</td><td>Pairs you marked as "not a match".</td></tr>
+  <tr><td>Contacts &amp; run logs</td><td>Same directory</td><td>Your extracted contacts, hidden contacts (so unhiding brings them back), deleted-email list, and import history. Saved automatically so they persist between sessions.</td></tr>
+  <tr><td>Folder monitor config</td><td>Same directory</td><td>Monitored folder bookmark, polling interval, enabled state, and processed file tracking.</td></tr>
+  <tr><td>Recent folders</td><td>UserDefaults</td><td>Last 5 import folder paths (with security-scoped bookmarks).</td></tr>
+</table>
+
+<p>RobinMail does <strong>not</strong> store copies of your email files. It reads them during import and extracts contact data.</p>
+
+<div class="callout tip">
+  <div class="callout-title">Automatic persistence</div>
+  Your extracted contacts are automatically saved to disk and restored when you relaunch the app. Edits, tags, deletions, and merge results are all preserved. No need to re-import your email files every session.
+</div>
+
+
+<!-- ACCESSIBILITY -->
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li><strong>VoiceOver:</strong> All interactive elements have accessibility labels. The contacts table, toolbar buttons, and workflow bar are fully navigable with VoiceOver.</li>
+  <li><strong>Text scaling:</strong> RobinMail respects your macOS text size preferences in System Settings &rarr; Accessibility &rarr; Display.</li>
+  <li><strong>Keyboard navigation:</strong> All major actions have keyboard shortcuts. Tab navigation works throughout the interface.</li>
+  <li><strong>Colour:</strong> The app supports Light and Dark mode, and uses shape + icon indicators alongside colour (e.g., checkmarks and X marks, not just green and red).</li>
+</ul>
+
+
+<!-- PERFORMANCE -->
+<h2 id="performance">Performance</h2>
+<p>RobinMail has been tested with imports of up to <strong>10,000 emails</strong> &mdash; both as individual <code>.eml</code> files and as a single large <code>.mbox</code> archive &mdash; and handles them comfortably on any modern Mac.</p>
+<ul>
+  <li><strong>Typical import:</strong> 1,000 emails process in a few seconds.</li>
+  <li><strong>Large imports:</strong> 10,000 emails complete in under a minute. A progress bar shows the current file being processed, followed by countdown indicators for each post-processing phase (preparing contacts, automatic deduplication, building domain records).</li>
+  <li><strong>Potential duplicate detection:</strong> Scanning progress is shown in real time (e.g., "Checking email patterns&hellip; 1,234 / 5,000 pairs"). For very large contact lists (2,000+ named contacts), cross-domain fuzzy name matching is automatically limited to keep the scan fast. Same-domain and exact-name matching always runs.</li>
+  <li><strong>Large result sets:</strong> When potential duplicate detection finds hundreds of groups, the dashboard loads results in batches of 50 with a "Show More" button to keep scrolling smooth.</li>
+  <li><strong>Memory:</strong> Contact data is held in memory. For extremely large imports (50,000+ emails), you may want to import in batches and export between batches.</li>
+</ul>
+
+<div class="callout tip">
+  <div class="callout-title">Tip</div>
+  If you're working with a very large email archive, consider importing one mailbox folder at a time rather than the entire archive at once.
+</div>
+
+
+<!-- TROUBLESHOOTING -->
+<h2 id="troubleshooting">Troubleshooting &amp; FAQs</h2>
+
+<details>
+  <summary>I imported a folder but no contacts appeared.</summary>
+  <div>Make sure the folder contains <code>.eml</code>, <code>.emf</code>, or <code>.mbox</code> files. RobinMail does not read <code>.msg</code> (Outlook proprietary), <code>.pst</code>, or <code>.ost</code> files. Export your emails from your mail client first.</div>
+</details>
+
+<details>
+  <summary>Names are missing for many contacts.</summary>
+  <div>Some emails only contain an email address in the From header with no display name, and have no signature block. Use the <strong>Incomplete Contacts</strong> step (step 3) to fill them in manually, or check if those contacts have a name in a different email by running potential duplicate detection.</div>
+</details>
+
+<details>
+  <summary>The company name is wrong (e.g., "Brightlabs" instead of "BrightLabs B.V.").</summary>
+  <div>The company was inferred from the domain name. Go to <strong>Settings &rarr; Company Mapping</strong> and add a mapping for that domain with the correct company name. This updates all existing contacts and applies to future imports.</div>
+</details>
+
+<details>
+  <summary>I see the same person listed twice with different email addresses.</summary>
+  <div>This is what the Potential Duplicates step (step 1) is for. If the app didn't flag them automatically, the names or domains may be too different for automatic detection. You can manually merge by selecting one contact and noting the other's email, then deleting the duplicate.</div>
+</details>
+
+<details>
+  <summary>After resolving potential duplicates, all data conflicts disappear too.</summary>
+  <div>During the merge, conflicting evidence on the merged contact is cleaned up (only the winning values are kept). Conflicts on <em>other</em> contacts should still appear. If you configured company mappings in Settings, those are also applied when opening the Data Conflicts view, which may auto-resolve some conflicts.</div>
+</details>
+
+<details>
+  <summary>A company changed its domain. How do I handle old and new addresses?</summary>
+  <div>Use <strong>Settings &rarr; Domain Aliases</strong> to map the old domain to the new one (e.g., <code>techstart-old.example</code> &rarr; <code>techstart.example</code>). This converts email addresses during import and merges contacts that collide after conversion.</div>
+</details>
+
+<details>
+  <summary>How do I exclude newsletter senders and automated emails?</summary>
+  <div>Select the unwanted contact, then click <strong>Hide Email</strong> or <strong>Hide Domain</strong> in the detail panel. For bulk exclusion, select multiple contacts and click <strong>Hide Selected</strong>. Hidden items are remembered for future imports.</div>
+</details>
+
+<details>
+  <summary>Can I undo a merge?</summary>
+  <div>No. Merging is permanent within the current session. However, since contacts are not saved between sessions, you can re-import your email files to start fresh.</div>
+</details>
+
+<details>
+  <summary>My CSV looks wrong when I open it in Excel.</summary>
+  <div>Use <strong>Export &rarr; CSV for Excel</strong>. Excel otherwise turns phone numbers such as +31 6&hellip; into plain numbers. Files from older versions of RobinMail can be opened with <strong>Data &rarr; From Text/CSV</strong> in Excel, choosing <strong>UTF-8</strong> encoding and a <strong>comma</strong> delimiter.</div>
+</details>
+
+<details>
+  <summary>How do I export only selected contacts?</summary>
+  <div>Use the checkboxes in the table to select the contacts you want, then export. Only checked contacts will be included. If nothing is checked, all visible (filtered) contacts are exported.</div>
+</details>
+
+<details>
+  <summary>Can I import the same folder twice?</summary>
+  <div>Yes. On re-import, contacts with the same email address are merged, not duplicated. If the new import has higher-confidence data, those fields are updated.</div>
+</details>
+
+<details>
+  <summary>What happens to contacts when I quit the app?</summary>
+  <div>Nothing is lost. Your contacts are automatically saved when you quit and restored when you relaunch. Edits, tags, deletions, and merge results are all preserved. Your settings, company mappings, blacklist, and tags are saved to disk and persist between sessions.</div>
+</details>
+
+<details>
+  <summary>How do I select multiple separate groups of contacts?</summary>
+  <div>Click the first contact in your first group, then <kbd>&#8679;</kbd>-click the last contact in that group to select the range. Next, <kbd>&#8984;</kbd>-click the first contact of your second group (this sets a new anchor without clearing the first selection), then <kbd>&#8679;</kbd>-click the last contact of the second group. Repeat for additional groups.</div>
+</details>
+
+<details>
+  <summary>LinkedIn URLs aren't being detected.</summary>
+  <div>LinkedIn URLs are matched to contacts by comparing the URL slug with the contact's name or email. A match requires at least 2 points (first name match + last name match, or email match). If the LinkedIn URL slug doesn't resemble the person's name, it won't be associated. URLs containing <code>/company/</code> are also skipped.</div>
+</details>
+
+<details>
+  <summary>Can I connect RobinMail to my email account directly?</summary>
+  <div>No. RobinMail is designed to work with exported email files only. It never connects to any mail server or cloud service. You need to export <code>.eml</code> or <code>.mbox</code> files from your email client first. However, with <strong>Folder Monitoring</strong>, you can point RobinMail at a folder where your email client exports messages, and new files will be imported automatically.</div>
+</details>
+
+<details>
+  <summary>How does Folder Monitoring work?</summary>
+  <div>Folder Monitoring watches a selected folder at a configurable interval (1 min to 1 hour). When new email files appear, they are imported automatically. On first enable, existing files are marked as "seen" without importing, so only truly new files trigger an import. See <a href="#folder-monitoring">Folder Monitoring</a> for setup details.</div>
+</details>
+
+<details>
+  <summary>The app shows "parsing errors" for some files.</summary>
+  <div>Some email files may have malformed headers, unsupported character encoding, or non-standard formatting. These files are skipped during import. Check the <strong>Run Summary</strong> tab in the sidebar for details on which files had errors.</div>
+</details>
+
+<details>
+  <summary>How do I quickly edit a contact's name?</summary>
+  <div>Double-click the first name or last name cell directly in the contacts table. Both fields become editable. Press <kbd>Return</kbd> to save or <kbd>Escape</kbd> to cancel. You can also edit in the detail panel on the right.</div>
+</details>
+
+<details>
+  <summary>How do I add tags to multiple contacts at once?</summary>
+  <div>Select the contacts using checkboxes (click, <kbd>&#8679;</kbd>-click for range, <kbd>&#8984;</kbd>-click for individual adds), then click the <strong>Tag</strong> button that appears above the table. A popover lets you add or remove tags for all selected contacts at once.</div>
+</details>
+
+<details>
+  <summary>Does RobinMail cost anything?</summary>
+  <div>No. RobinMail is completely free, with no limits on the number of contacts you import or export and no in-app purchases.</div>
+</details>
+
+
+<!-- GLOSSARY -->
+<h2 id="glossary">Glossary</h2>
+<dl class="glossary">
+  <dt>Confidence score</dt>
+  <dd>A quality indicator (None, Low, Medium, High) assigned to each extracted name and company. Higher confidence means more reliable data.</dd>
+
+  <dt>Contact</dt>
+  <dd>A single person identified by their email address. One contact can have data from multiple source emails.</dd>
+
+  <dt>Automatic Deduplication</dt>
+  <dd>The automatic process of merging contacts that share the same email address during import. Contacts with different email addresses that may be the same person are handled separately via Potential Duplicates detection.</dd>
+
+  <dt>Domain</dt>
+  <dd>The part of an email address after the @ sign (e.g., <code>acme.com</code>). Used for grouping contacts and inferring company names.</dd>
+
+  <dt>Domain alias</dt>
+  <dd>A mapping from an old domain to a new one, used when a company changes its domain name.</dd>
+
+  <dt>Domain inference</dt>
+  <dd>Guessing a company name from the email domain (e.g., <code>nordicsolutions.example</code> &rarr; "Nordicsolutions"). Low confidence unless confirmed by a signature or company mapping.</dd>
+
+  <dt>Evidence</dt>
+  <dd>A record of where a piece of data came from (e.g., "name: Emily Watson, source: From header, file: email_03.eml"). Used to track extraction provenance and detect conflicts.</dd>
+
+  <dt>EML file</dt>
+  <dd>A standard email message file format (RFC 5322). Can be exported from most email clients.</dd>
+
+  <dt>EMLX file</dt>
+  <dd>Apple Mail's native email message format. Each message is stored as a separate <code>.emlx</code> file in <code>~/Library/Mail/</code>. RobinMail automatically handles the format-specific header and metadata.</dd>
+
+  <dt>Folder Monitoring</dt>
+  <dd>A feature that automatically watches a selected folder for new email files and imports them at a configurable polling interval. See <a href="#folder-monitoring">Folder Monitoring</a>.</dd>
+
+  <dt>Public email domain</dt>
+  <dd>A domain offering free personal email accounts (Gmail, Outlook, Yahoo, etc.). These domains are treated specially &mdash; no company is inferred, and the domain bonus is not applied during potential duplicate detection. In allowlist mode, public domains can be automatically allowed via the setting in Settings &rarr; Allowlist.</dd>
+
+  <dt>Heuristic</dt>
+  <dd>A rule-of-thumb method for extracting data when there's no definitive answer (e.g., treating the first line of a signature as a name if it "looks like" a name).</dd>
+
+  <dt>MBOX file</dt>
+  <dd>A mailbox archive file containing multiple email messages. Commonly exported from Apple Mail and Thunderbird.</dd>
+
+  <dt>Normalisation</dt>
+  <dd>Converting data to a standard form for comparison (e.g., lowercasing email addresses, trimming whitespace, converting "van der" to a consistent format).</dd>
+
+  <dt>Primary contact</dt>
+  <dd>In potential duplicate detection, the contact you choose to keep when merging a group. Data from other contacts is merged into this one.</dd>
+
+  <dt>Signature block</dt>
+  <dd>The sign-off section at the end of an email, typically separated by "--" or "Best regards", containing the sender's name, title, company, and contact details.</dd>
+</dl>
+
+
+<!-- SUPPORT -->
+<h2 id="support">Support</h2>
+<p>You can open this manual at any time from within the app via <strong>Help &rarr; RobinMail Manual</strong> (<kbd>&#8984;</kbd><kbd>?</kbd>).</p>
+<p>If you need help or want to report a bug:</p>
+<ul>
+  <li><strong>Email:</strong> <a href="mailto:support@robinmailapp.com">support@robinmailapp.com</a></li>
+  <li><strong>Website:</strong> <a href="https://www.robinmailapp.com">https://www.robinmailapp.com</a></li>
+</ul>
+<p>When reporting an issue, please include:</p>
+<ul>
+  <li>Your macOS version and RobinMail version (1.0.3).</li>
+  <li>A description of what you expected vs what happened.</li>
+  <li>The number and type of email files you imported.</li>
+  <li>A screenshot if the issue is visual.</li>
+</ul>
+
+<p style="text-align:center;color:var(--text-muted);font-size:13px;margin-top:48px;padding-top:24px;border-top:1px solid var(--border);">
+  RobinMail 1.0.3 &middot; No Worms. Just Contacts.<br>
+  &copy; 2026 RobinMail. All rights reserved.
+</p>
+
+</div>
+</body>
+</html>
